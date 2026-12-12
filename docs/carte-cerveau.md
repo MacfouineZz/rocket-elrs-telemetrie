@@ -1,131 +1,128 @@
-# Carte cerveau (ordinateur de bord) : fiche de conception V1
+# Carte cerveau « KESTREL-FC » : fiche de conception V0.1
 
-Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de composants sont des candidats à confirmer sur datasheet. Les brochages viennent de la mémoire de l'auteur : à recouper avec la datasheet du STM32F405 avant le schéma.
+Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende : **[V]** vérifié dans une source consultée pendant la conception (datasheet ou symbole KiCad issu des données ST) ; **[C]** candidat de l'auteur, à vérifier sur datasheet avant d'acheter.
 
-## Décisions prises (12.12.2026)
+## 1. Décisions (12.12.2026)
 
 | Sujet | Choix |
 |---|---|
-| Objectif | Ordinateur de bord réutilisable ; l'adaptation à la fusée vient plus tard |
-| Format | Carte « FC drone » : entraxe de fixation 30,5 × 30,5 mm (trous M3) |
-| Microcontrôleur | STM32F405 (168 MHz, FPU), boîtier LQFP64, soudable au fer ou à l'air chaud |
-| Batterie | LiPo 2S (6,0 à 8,4 V) |
-| Rails | 5 V (RP1, capteurs) et 3,3 V |
-| UART | 4 |
-| Ports libres | 5 (GPIO sur pastilles) |
-| Capteurs | sur une carte séparée, plus tard, non traités ici |
-| Sortie pyro | 1 voie d'éjection : **simple connecteur** vers une petite carte MOSFET séparée (à faire plus tard) |
-| Couches | **4** (plan de masse continu, routage plus facile, un peu plus cher) |
-| Débogage | LED |
-| Mémoire | Flash SPI 128 Mbit |
-| Programmation | USB-C, mode DFU (sans programmateur) |
-| Outillage | air chaud, alimentation de labo, multimètre |
+| Nom / version | KESTREL-FC, V0.1 (nom provisoire) |
+| Format | Carte de contrôleur de vol de drone, **33 × 33 mm maximum** |
+| Fixations | **À trancher** : voir §2 |
+| MCU | STM32F405RGT6, LQFP64 |
+| Batterie | LiPo 2S uniquement (6 à 8,4 V) |
+| 5 V | environ 5 V pour le RP1 (Schottky : ≈ 4,7 V) |
+| UART | 4 : UART1 = RP1 (JST-GH 4), UART2 = GPS futur (JST-GH 4), UART3 et UART4 = pastilles |
+| GPIO libres | 5 pastilles, toutes avec ADC (capteurs de pression, accéléromètre analogique, etc.) |
+| Capteurs | carte séparée reliée par **un connecteur JST-GH 12 broches** (le même connecteur sera sur l'autre carte) |
+| LED | 2 : une d'alimentation/état (matérielle) et une programmable |
+| Buzzer | non |
+| Boutons | 2 : RESET et BOOT |
+| SWD | 4 pastilles + RESET (choix de l'auteur, voir §6) |
+| Éjection | JST-GH 5 broches, signaux seulement (voir §5) |
+| Couches | 4 |
+| Composants | 0603 minimum, des deux côtés, soudure à l'air chaud |
+| Marquage | nom, version, polarité batterie, noms des pastilles |
 
-## Blocs
+## 2. Point bloquant : les trous de fixation
 
-| Bloc | Contenu | Remarques |
+La norme drone « 30,5 × 30,5 mm » suppose une carte d'au moins 36 mm. Dans une carte de 33 mm, des trous M3 (3,2 mm) à 30,5 mm d'entraxe seraient à 1,25 mm du bord : le trou sortirait de la carte. Même en 30 × 30 et en M2, il resterait moins de 0,5 mm de matière.
+
+Options :
+- **A (proposée) :** carte 33 × 33 mm, trous M3 à **20 × 20 mm** (standard des petits contrôleurs de vol), à 6,5 mm des bords.
+- **B :** carte de 36 mm avec 30,5 mm d'entraxe, mais dépasse ta limite de 33 mm.
+- **C :** carte 33 × 33 mm sans trous standards (fixation propre à la fusée).
+
+Hypothèse retenue dans la suite : **A**.
+
+## 3. Brochage du STM32F405RGT6 (LQFP64) — [V] numéros et fonctions alternatives d'après le symbole KiCad de ST
+
+| Fonction | Broche (n°) | Remarque |
 |---|---|---|
-| Entrée batterie | Connecteur, protection contre l'inversion (MOSFET P), TVS, fusible ou PTC | 2S monte à 8,4 V : tous les composants de l'entrée ≥ 12 V |
-| Rail 5 V | Buck 5 V ≥ 1 A (candidat : TPS54202, 4,5-28 V) | Alimente le RP1 et les futurs capteurs |
-| Rail 3,3 V | LDO depuis le 5 V (candidat : AP2112K-3.3 ou un LDO 1 A) | LDO choisi pour le silence ; échauffement faible |
-| Priorité USB / batterie | OR par diodes Schottky ou diode idéale | L'USB seul doit alimenter la carte pour programmer ; à valider en revue |
-| Mesure batterie | Pont diviseur vers une entrée ADC | Utile aussi pour la télémétrie |
-| MCU | STM32F405RGT6, quartz 8 MHz (obligatoire pour l'USB), découplage 100 nF par broche + 4,7 µF | Boot0 sur bouton ou pastille |
-| USB-C | Connecteur USB 2.0, 2 × 5,1 kΩ sur CC1/CC2, protection ESD (candidat : USBLC6-2SC6) | D+/D− sur PA11/PA12, paire courte |
-| Flash | W25Q128JV sur SPI | Journal de vol, découplage au plus près |
-| UART | 4 × (TX, RX) sur pastilles ou connecteurs | Un pour le RP1 (CRSF, 420 000 bauds), un GPS plus tard, un debug |
-| Ports libres | 5 GPIO sur pastilles | Garder aussi SPI et I²C accessibles pour la carte capteurs |
-| Connecteur éjection | JST-GH 5 broches vers la carte MOSFET : GND, FIRE, ARM (état), CONT (mesure de continuité), 1 réserve | Signaux seulement, aucun courant d'allumeur. Voir ci-dessous |
-| Débogage | 3 ou 4 LED avec résistances, SWD en pastilles, bouton BOOT, bouton RESET | |
+| Quartz 8 MHz | PH0 (5), PH1 (6) | Obligatoire pour l'USB |
+| NRST | 7 | Bouton RESET + 100 nF |
+| BOOT0 | 60 | Pull-down 10 kΩ, bouton BOOT vers 3,3 V |
+| BOOT1 = PB2 | 28 | **Pull-down 10 kΩ, ne pas utiliser** : BOOT1 = 0 et BOOT0 = 1 au reset donne le bootloader (DFU USB) |
+| USB D− / D+ | PA11 (44), PA12 (45) | DFU par ces broches [V datasheet] |
+| SWDIO / SWCLK | PA13 (46), PA14 (49) | |
+| UART1 (RP1) | USART2 TX PA2 (16), RX PA3 (17) | CRSF 420 000 bauds |
+| UART2 (GPS) | USART3 TX PB10 (29), RX PB11 (30) | |
+| UART3 (pastilles) | USART6 TX PC6 (37), RX PC7 (38) | |
+| UART4 (pastilles) | UART4 TX PC10 (51), RX PC11 (52) | |
+| Flash SPI2 | SCK PB13 (34), MISO PB14 (35), MOSI PB15 (36), CS PB12 (33) | |
+| Capteurs I²C | I2C1 SCL PB6 (58), SDA PB7 (59) | |
+| Capteurs SPI | SPI1 SCK PA5 (21), MISO PA6 (22), MOSI PA7 (23) | |
+| Capteurs CS1 / CS2 / INT | PA4 (20), PC4 (24), PC5 (25) | |
+| 5 GPIO libres (pastilles) | PA0 (14), PA1 (15), PB0 (26), PB1 (27), PC1 (9) | Tous ADC ; PA0/PA1 aussi TIM2/TIM5, PB0/PB1 aussi TIM3 |
+| Mesure batterie | PC0 (8), ADC1_IN10 | Pont diviseur |
+| LED programmable | PA8 (41) | |
+| Éjection FIRE / ARM / CONT / réserve | PC8 (39) / PC9 (40) / PC3 (11, ADC) / PC2 (10, ADC) | |
+| Alimentation | VDD 19, 32, 48, 64 ; VDDA 13 ; VSSA 12 ; VSS 18, 63 ; VBAT 1 ; VCAP_1 31 ; VCAP_2 47 | |
+| Non utilisées | PC13, PC14, PC15, PA15, PB3, PB4, PB5, PB8, PB9, PC12, PD2 | PA15, PB3, PB4 servent au JTAG au démarrage : à éviter |
 
-## Sortie d'éjection : connecteur vers une carte MOSFET séparée
+Découplage [V] (ST AN4488) : 100 nF par broche VDD, au moins 4,7 µF (10 µF typique) pour le boîtier, VDDA : 100 nF + 1 µF, VCAP_1 et VCAP_2 : 2,2 µF chacun à faible ESR (< 2 Ω), VBAT : 100 nF vers VDD.
 
-La carte cerveau ne commute **aucun courant d'allumeur**. Elle envoie seulement des signaux logiques 3,3 V à la carte d'éjection, qui portera le MOSFET et l'allumeur électrique (à concevoir plus tard). Un allumeur par charge pyro.
+## 4. Alimentation
 
-Côté carte cerveau :
-- **FIRE** : sortie du MCU avec résistance série et **pull-down de 10 kΩ** : la ligne reste à zéro si le MCU redémarre, plante, ou si le connecteur est débranché. Broche en entrée au démarrage.
-- **ARM** : entrée qui lit l'état de l'armement matériel (cavalier ou interrupteur sur la carte d'éjection).
-- **CONT** : entrée ADC qui lit la continuité de l'allumeur, mesurée par la carte d'éjection à très faible courant, sans déclencher.
-- **Pas de VBAT sur ce connecteur** : un allumeur électrique demande en général de l'ordre de 1 à 3 A (à confirmer sur sa fiche), trop pour un connecteur de signal. La carte d'éjection est alimentée **directement par la batterie** (fil en Y ou connecteur de puissance dédié, pas par la carte cerveau).
-- Protection ESD sur les lignes du connecteur.
+```
+Batterie 2S ─ PTC ─ TVS ─ MOSFET P (inversion) ─ buck 5 V ─ Schottky ─┬─ 5V_SYS ─ RP1, connecteur capteurs
+                                              USB-C VBUS ─ Schottky ─┘       └─ LDO 3,3 V ─ MCU, flash, capteurs
+```
 
-Principes pour la future carte d'éjection : sortie coupée par défaut, armement matériel séparé du logiciel (cavalier retiré = aucun tir possible), pull-down de grille, courant de l'allumeur à confirmer sur sa fiche, découplage pour qu'un tir ne redémarre pas le MCU.
-
-Sécurité : essais **uniquement avec une LED ou une résistance**. Jamais de vraie charge sans encadrement d'un club agréé (Argos en Suisse ; en France : Planète Sciences).
-
-## Empilement 4 couches (proposition)
-
-Signal / masse / alimentations / signal. Plan de masse continu sous le MCU, la flash et l'USB, paire D+/D− courte et sur la couche voisine de la masse.
-
-## Carte d'éjection : cahier des charges (séparée, à faire plus tard)
-
-- **Dimensionnée large : 12 V / 5 A**, avec de la marge, sur une carte à part où la place ne manque pas. Allumeur électrique, **un par charge pyro**, modèle non encore choisi.
-- **Décision (12.12.2026) : un convertisseur élévateur (boost) sur la carte d'éjection** pour fournir la tension d'allumeur voulue à partir de la 2S. À dimensionner plus tard avec le modèle d'allumeur ; non traité ici.
-- **Alimentation réelle : la batterie 2S** (6 à 8,4 V). Une 2S ne délivre pas 12 V : le chiffre 12 V/5 A est une **tenue** des composants (MOSFET ≥ 30 V et plusieurs dizaines d'ampères en impulsion, pistes larges en cuivre épais, fusible), pas une tension d'alimentation. Si un allumeur demandait vraiment 12 V, il faudrait une batterie 3S ou un convertisseur élévateur : à décider avec le modèle d'allumeur.
-- Plus de courant ne rend pas le tir « meilleur » : l'allumeur est un fil résistif. La marge sert à ne rien faire chauffer ni lâcher.
-- **Durée d'impulsion limitée** (de l'ordre de la seconde, à ajuster) pour ne pas vider la batterie ni griller un allumeur en court-circuit.
-- Le tir fait chuter la tension de la batterie : découplage sur la carte cerveau pour qu'elle ne redémarre pas.
-- Sortie coupée par défaut, armement matériel (cavalier retiré = aucun tir), pull-down de grille, courant de test de continuité de quelques mA seulement.
-
-## Alimentation de la carte cerveau (détail)
-
-Chaîne : batterie 2S → protection → buck 5 V → LDO 3,3 V, avec l'USB en secours. Les valeurs de composants (inductance, résistances de retour, condensateurs) se reprennent de l'exemple d'application des datasheets au moment du schéma.
-
-| Étage | Choix | Vérifié sur datasheet |
+| Étage | Composant | Statut |
 |---|---|---|
-| Entrée | Pastilles batterie, fusible ou PTC (≈ 2 A), TVS (tenue ≥ 9 V), MOSFET P d'inversion de polarité (Vgs max ≥ 12 V, car la batterie met jusqu'à 8,4 V sur la grille) | non, à confirmer |
-| Buck 5 V | **TPS54202** (TI), SOT-23-6 | **oui** : entrée 4,5 à 28 V (arrêt à ~3,7 V), 2 A, 500 kHz, **fonctionne à 100 % de rapport cyclique** donc supporte une 2S déchargée vers 6 V |
-| LDO 3,3 V | AP2112K-3.3 (600 mA) ou AMS1117-3.3 (SOT-223) | non |
-| MCU | Voir AN4488 : 100 nF par broche VDD, ≥ 4,7 µF (10 µF typique) pour le boîtier, VDDA : 100 nF + 1 µF, VCAP1/VCAP2 : 2 × 2,2 µF faible ESR, VBAT relié à VDD par 100 nF | **oui** (ST AN4488) |
-| USB / batterie | Deux diodes Schottky en OU : VBUS → 5V_SYS et sortie buck → 5V_SYS | non |
+| Buck 5 V | TPS54202, SOT-23-6 : entrée 4,5 à 28 V, 2 A, 500 kHz, fonctionne à 100 % de rapport cyclique, Vref 0,596 V | **[V]** |
+| Retour du buck | R haut 73,2 kΩ / R bas 10 kΩ → Vout = 0,596 × (1 + 7,32) ≈ 4,96 V (calcul sur Vref vérifiée) | calcul à reprendre en revue |
+| LDO 3,3 V | TLV755P-3.3, 500 mA, entrée 1,45 à 5,5 V, stable avec 1 µF céramique, dropout ≤ 238 mV à 500 mA. SOT-23-5 : 60,3 °C/W seulement pour la version DYD (avec pastille thermique) | **[V]** |
+| Inversion de polarité | MOSFET P (ex. AO3401A, Vgs max ±12 V) | [C] |
+| TVS | SMAJ9.0A (tenue 9 V, adaptée à 8,4 V max) | [C] |
+| Fusible | PTC ≈ 1 A de tenue (carte seule ≈ 0,5 A) | [C] |
+| OU USB / batterie | 2 Schottky (SS14 ou équivalent en SOD-123FL) | [C] |
+| Inductance du buck | Valeur et courant de saturation à prendre dans l'exemple d'application de la datasheet (§7.2) | à faire |
 
-Points à trancher à la revue :
-- **Chute des Schottky (~0,3 V)** : 5V_SYS vaudrait ~4,7 V. Vérifier la plage d'alimentation du RP1. Sinon, diode idéale (MOSFET) ou buck réglé un peu plus haut.
-- **Le deuxième Schottky** (sortie buck → 5V_SYS) empêche l'USB seul de réalimenter le buck à l'envers par sa diode interne et de mettre du 4,4 V sur les pastilles batterie.
-- **Échauffement du LDO** : avec 5 V → 3,3 V, il dissipe 1,7 V × courant. À 200 mA, 0,34 W : trop pour un SOT-23-5 sans cuivre, acceptable en SOT-223 sur un plan de cuivre. Alternative : un deuxième buck 3,3 V.
-- **Bilan de courant (estimation à mesurer)** : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, futures capteurs ≈ 50 mA : total ≈ 0,3 à 0,5 A, très en dessous des 2 A du buck.
-- **Découplage d'entrée** : 22 µF céramique (X5R, ≥ 16 V, tenir compte de la baisse de capacité sous tension) + 100 nF au plus près du buck.
+Bilan de courant (estimation à mesurer) : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, capteurs ≈ 50 mA, soit ≈ 0,3 à 0,5 A. Le LDO dissipe (4,7 − 3,3) V × courant 3,3 V : ≈ 0,2 W à 150 mA, d'où le choix de la version DYD avec pastille thermique et du cuivre dessous.
 
-## Choix des connecteurs
+## 5. Connecteurs (tous JST-GH 1,25 mm, SMD, à vérifier sur LCSC) [C]
 
-| Usage | Connecteur | Raison |
+| Nom | Broches | Contenu |
 |---|---|---|
-| Éjection (signaux) | JST-GH 1,25 mm, 5 broches | Standard des contrôleurs de vol, verrouillé, courant faible suffisant |
-| UART du RP1 (5 V, GND, TX, RX) | JST-GH 1,25 mm, 4 broches | Même famille, facile à trouver en câble |
-| Autres UART | Pastilles à souder (ou JST-GH 4 broches si la place le permet) | Gain de place |
-| Batterie 2S | Grosses pastilles de soudure pour le fil batterie, avec un point d'accroche du câble | Standard FC, aucune pièce de puissance à commander |
-| USB-C | Prise USB-C 16 broches (données + alimentation) | Une prise « alim seule » à 6 broches ne permet pas la programmation |
-| SWD, 5 GPIO | Pastilles à souder | Demandé |
+| RP1 (UART1) | 4 | 5 V, GND, TX, RX |
+| GPS (UART2) | 4 | 5 V, GND, TX, RX |
+| Capteurs | 12 | 5 V, 3,3 V, GND, GND, SCL, SDA, SCK, MISO, MOSI, CS1, CS2, INT |
+| Éjection | 5 | GND, FIRE, ARM, CONT, réserve |
 
-Les connecteurs sont à prendre dans la bibliothèque LCSC/JLCPCB pour tout commander au même endroit. La soudure à la main reste possible (air chaud) : pas besoin de l'assemblage JLCPCB, plus cher.
+- Éjection : **signaux 3,3 V seulement**. FIRE a une résistance série et un pull-down de 10 kΩ, protection ESD sur les lignes. La carte d'éjection est alimentée directement par la batterie (fiche à part : `carte-ejection.md`).
+- Batterie : grosses pastilles de soudure BAT+ et BAT− avec point d'accroche du câble, polarité en sérigraphie.
+- USB-C : prise à 16 broches (données + alimentation), 5,1 kΩ sur CC1 et CC2, protection ESD (USBLC6-2SC6 [C]).
+- Pastilles : UART3, UART4, SWD (3V3, SWDIO, SWCLK, GND, RST), IO1 à IO5, avec noms en sérigraphie.
 
-## Brochage provisoire (à vérifier sur datasheet)
+## 6. Pourquoi des pastilles SWD
 
-| Fonction | Broche proposée |
-|---|---|
-| USB D− / D+ | PA11 / PA12 |
-| SWD SWDIO / SWCLK | PA13 / PA14 |
-| UART1 | PA9 / PA10 |
-| UART2 | PA2 / PA3 |
-| UART3 | PB10 / PB11 |
-| UART6 | PC6 / PC7 |
-| SPI2 (flash) | PB12 à PB15 |
-| SPI1 + I²C1 (futurs capteurs) | libres, sur pastilles |
-| ADC batterie | PC0 ou PA4 |
-| FIRE / ARM / CONT | une sortie, une entrée, une entrée ADC (GPIO sans fonction au boot) |
-| LED | 3 à 4 GPIO |
+SWD est un port de programmation et de débogage à 2 fils. Il sert de **secours** si l'USB ne marche pas (carte neuve ou firmware planté) : on y branche un ST-Link (≈ 5 €). Quatre pastilles ne coûtent presque rien.
 
-## Plan de travail
+## 7. Mémoire
 
-1. Relire cette fiche et trancher les points ouverts.
-2. Choisir les composants définitifs et vérifier les datasheets.
-3. Schéma, revue ligne par ligne (USB, alimentation, découplage, boot, sortie pyro) **avant** toute commande.
-4. Placement et routage avec la chaîne scripts + Freerouting de l'auteur.
-5. Commande de 5 cartes nues, soudure à la main, test par étapes : alimentation seule, USB/DFU, LED, flash, UART, sortie éjection avec LED.
+W25Q128JV (128 Mbit, SPI) en SOIC-8, facile à souder à la main [C]. 100 nF au plus près, broches /WP et /HOLD tirées à 3,3 V par résistances pour le mode SPI simple.
 
-## Points ouverts
+## 8. Marquage de la carte (sérigraphie)
 
-- Brochage définitif du JST-GH éjection (ordre des 5 broches).
-- **Modèle d'allumeur électrique** (courant, tension, résistance, courant de test sûr) : détermine la future carte d'éjection. Ce sera le même allumeur pour chaque charge pyro.
-- Hauteur maximale de la pile de cartes dans la fusée (plus tard).
-- Fabricant et empilement exact des 4 couches (JLCPCB ou autre).
+`KESTREL-FC V0.1 · 12-2026`, `BAT+` / `BAT-` avec le sens, et les noms de chaque pastille ou connecteur (RP1, GPS, SENS, EJEC, U3-TX/RX, U4-TX/RX, IO1 à IO5, SWD, USB, RST, BOOT, LED).
+
+## 9. Implantation proposée (33 × 33 mm)
+
+- **Bord haut :** connecteurs EJEC (5 broches) et SENS (12 broches).
+- **Bord droit :** connecteurs RP1 et GPS (4 broches chacun).
+- **Bord gauche :** USB-C au centre.
+- **Bord bas :** pastilles batterie, protections et buck au plus près.
+- **Centre :** STM32 ; quartz à moins de 5 mm ; condensateurs de découplage au dos, sous les broches.
+- **Flash** près du MCU, côté SPI2 ; **LDO** entre le buck et le MCU, sur du cuivre.
+- **Au dos :** pastilles UART3, UART4, SWD, IO1-IO5, LED et boutons BOOT/RST accessibles.
+- **Couches :** signal / masse / alimentations / signal ; plan de masse continu sous le MCU, la flash et l'USB.
+
+## 10. Points ouverts
+
+1. Fixations : option A (20 × 20) acceptée ?
+2. Valeur des condensateurs du quartz (dépend du quartz choisi, formule dans la datasheet).
+3. Version exacte du LDO et du connecteur USB-C (disponibilité LCSC).
+4. Plage d'alimentation et consommation du RP1 (fiche constructeur).
+5. Nom définitif de la carte.
