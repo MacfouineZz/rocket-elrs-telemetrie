@@ -1,0 +1,5 @@
+*.gcode
+*.gcode.3mf
+__pycache__/
+*.pyc
+.DS_Store

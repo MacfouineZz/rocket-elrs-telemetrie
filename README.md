@@ -1,0 +1,74 @@
+# Télémétrie ELRS pour fusée expérimentale
+
+**EN —** Low-cost rocket telemetry built on ExpressLRS (the hobby-drone radio link). A receiver in the rocket sends sensor data back to a ground TX module read by a Raspberry Pi (over SSH). Later phases: custom flight-computer boards (STM32/ESP32, SMD) and a parachute-ejection board. Docs are in French; contributions and translations welcome.
+
+## But du projet
+
+Construire de bout en bout, avec du matériel de drone peu cher, un système de télémétrie pour fusée expérimentale, puis ses propres cartes électroniques de vol :
+
+1. **Télémétrie** : un récepteur ExpressLRS (RadioMaster RP1) dans la fusée renvoie des données vers un module émetteur au sol (BetaFPV Micro TX), lu par un Raspberry Pi 2 auquel on se connecte en SSH. On y lit altitude, vitesse verticale, attitude, batterie, qualité du lien.
+2. **Carte cerveau** (~30×30 mm, CMS) : microcontrôleur (STM32 ou ESP32, en C++), USB-C pour alimenter, programmer et récupérer le journal, alimentation batterie, UART, mémoire flash SPI.
+3. **Carte capteurs** : baromètre, accéléromètre, gyroscope, et le récepteur radio.
+4. **Carte d'éjection** : un MOSFET qui déclenche la charge pyrotechnique d'éjection du parachute.
+5. **Station sol**, 3D imprimée : Pi + module TX.
+
+Le journal en mémoire flash reste la source de vérité : la télémétrie est un bonus et le vol n'en dépend jamais.
+
+```
+Capteurs ─> carte cerveau ─UART CRSF─> RP1 ~~2,4 GHz~~> Micro TX ─CRSF─> Raspberry Pi 2 ─SSH─> PC
+```
+
+## Avancement
+
+- [ ] **Phase 1 : télémétrie**
+  - [x] Pi 2 sous Raspberry Pi OS Lite, SSH, UART activé
+  - [x] RP1 et Micro TX flashés (même version ELRS 3.x, même phrase d'association)
+  - [x] Câblage Pi ↔ module, lien établi, trames reçues
+  - [ ] Valeurs de qualité du lien vérifiées (`sol/crsf_lien.py`)
+  - [ ] Boîtier 3D
+  - [ ] Source de données côté fusée (ESP32 ou adaptateur USB-série 3,3 V), vol simulé
+  - [ ] Journal CSV, tests de portée
+- [ ] Phase 2 : firmware de vol sur carte de développement
+- [ ] Phase 3 : carte cerveau
+- [ ] Phase 4 : carte capteurs
+- [ ] Phase 5 : carte d'éjection
+- [ ] Phase 6 : intégration et vol
+
+Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prendre) est dans [`PLAN-PROJET.pdf`](PLAN-PROJET.pdf).
+
+## Contenu du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
+| `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `journal.md`, `generer_plan.py` (génère le PDF) |
+| `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
+| `vol/`, `carte/`, `tests/` | À venir : firmware, scripts PCB, tests |
+
+## Démarrer (phase 1)
+
+Matériel : Raspberry Pi 2 (+ Ethernet ou clé Wi-Fi USB), BetaFPV Micro TX 2.4 GHz, RadioMaster RP1 2.4 GHz, alimentation 5-12 V pour le module TX (**2S maximum**), une résistance de 1 kΩ, des fils.
+
+1. [`docs/installation-pi.md`](docs/installation-pi.md) : OS, SSH, UART.
+2. [`docs/flash-modules.md`](docs/flash-modules.md) : flasher le RP1 et le TX avec la même version et la même phrase d'association.
+3. [`docs/cablage.md`](docs/cablage.md) : relier le Pi au module (3 fils).
+4. Copier `sol/*.py` sur le Pi, lancer `python3 crsf_test.py` puis `python3 crsf_lien.py`.
+
+## Limites connues et points à vérifier
+
+- Le débit descendant d'ELRS est faible (quelques centaines d'octets par seconde, estimation non mesurée) : suffisant pour un suivi à 5-10 Hz, pas pour des données brutes à haute fréquence.
+- Brochage de la prise du module, débit CRSF (400 000 bauds) et types de trames viennent de la documentation constructeur et de la mémoire de l'auteur : à recouper avec la spécification CRSF et la fiche de ton module.
+- Une carte de 30×30 mm a une diagonale de 42 mm : elle demande un tube d'au moins 45 mm de diamètre intérieur.
+- Puissance d'émission réglée à 100 mW (limite en UE sur 2,4 GHz, à vérifier pour ton pays).
+
+## Sécurité
+
+Projet expérimental, fourni **sans aucune garantie**. La partie éjection pyrotechnique est dangereuse : renseigne-toi auprès d'un club agréé (en France, Planète Sciences) avant tout essai avec une vraie charge, et teste sur banc avec une LED ou une résistance. Respecte la réglementation de ton pays sur les fusées et sur les émissions radio.
+
+## Contribuer
+
+Issues et pull requests bienvenues : corrections de câblage, mesures de portée, firmware de vol, cartes, boîtiers pour d'autres modules, traductions. Indique le matériel exact et la version d'ELRS utilisés.
+
+## Licence
+
+[MIT](LICENSE).
