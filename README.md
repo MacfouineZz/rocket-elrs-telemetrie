@@ -24,7 +24,7 @@ Capteurs ─> carte cerveau ─UART CRSF─> RP1 ~~2,4 GHz~~> Micro TX ─CRSF�
   - [x] Pi 2 sous Raspberry Pi OS Lite, SSH, UART activé
   - [x] RP1 et Micro TX flashés (même version ELRS 3.x, même phrase d'association)
   - [x] Câblage Pi ↔ module, lien établi, trames reçues
-  - [ ] Valeurs de qualité du lien vérifiées (`sol/crsf_lien.py`)
+  - [x] Valeurs de qualité du lien vérifiées (`sol/crsf_lien.py`)
   - [ ] Boîtier 3D
   - [ ] Source de données côté fusée (ESP32 ou adaptateur USB-série 3,3 V), vol simulé
   - [ ] Journal CSV, tests de portée

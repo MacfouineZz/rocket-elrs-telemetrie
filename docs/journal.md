@@ -6,6 +6,7 @@
 - Points ouverts du plan : carte 30×30 trop grande pour un tube de 29 mm ; STM32 ou ESP32 ; gyroscope nécessaire pour l'attitude ; consulter un club avant tout essai pyro.
 - Pi 2 installé (Raspberry Pi OS Lite), UART activé, scripts de test lancés : **lien TX ↔ RP1 établi**, trames reçues.
 - Découvert : l'écran OLED + bouton du Micro TX permettent de régler bind, puissance et cadence sans radio EdgeTX. Le module n'émet qu'une fois que le Pi lui envoie des trames RC (« No handset » sinon).
+- Valeurs de qualité du lien (`crsf_lien.py`) vérifiées : cohérentes.
 - Pièges SSH (clé d'hôte, utilisateur, clavier AZERTY) : voir `installation-pi.md`.
 
 ## À faire ensuite
