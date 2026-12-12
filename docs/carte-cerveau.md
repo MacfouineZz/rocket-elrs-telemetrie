@@ -60,11 +60,31 @@ Signal / masse / alimentations / signal. Plan de masse continu sous le MCU, la f
 ## Carte d'éjection : cahier des charges (séparée, à faire plus tard)
 
 - **Dimensionnée large : 12 V / 5 A**, avec de la marge, sur une carte à part où la place ne manque pas. Allumeur électrique, **un par charge pyro**, modèle non encore choisi.
+- **Décision (12.12.2026) : un convertisseur élévateur (boost) sur la carte d'éjection** pour fournir la tension d'allumeur voulue à partir de la 2S. À dimensionner plus tard avec le modèle d'allumeur ; non traité ici.
 - **Alimentation réelle : la batterie 2S** (6 à 8,4 V). Une 2S ne délivre pas 12 V : le chiffre 12 V/5 A est une **tenue** des composants (MOSFET ≥ 30 V et plusieurs dizaines d'ampères en impulsion, pistes larges en cuivre épais, fusible), pas une tension d'alimentation. Si un allumeur demandait vraiment 12 V, il faudrait une batterie 3S ou un convertisseur élévateur : à décider avec le modèle d'allumeur.
 - Plus de courant ne rend pas le tir « meilleur » : l'allumeur est un fil résistif. La marge sert à ne rien faire chauffer ni lâcher.
 - **Durée d'impulsion limitée** (de l'ordre de la seconde, à ajuster) pour ne pas vider la batterie ni griller un allumeur en court-circuit.
 - Le tir fait chuter la tension de la batterie : découplage sur la carte cerveau pour qu'elle ne redémarre pas.
 - Sortie coupée par défaut, armement matériel (cavalier retiré = aucun tir), pull-down de grille, courant de test de continuité de quelques mA seulement.
+
+## Alimentation de la carte cerveau (détail)
+
+Chaîne : batterie 2S → protection → buck 5 V → LDO 3,3 V, avec l'USB en secours. Les valeurs de composants (inductance, résistances de retour, condensateurs) se reprennent de l'exemple d'application des datasheets au moment du schéma.
+
+| Étage | Choix | Vérifié sur datasheet |
+|---|---|---|
+| Entrée | Pastilles batterie, fusible ou PTC (≈ 2 A), TVS (tenue ≥ 9 V), MOSFET P d'inversion de polarité (Vgs max ≥ 12 V, car la batterie met jusqu'à 8,4 V sur la grille) | non, à confirmer |
+| Buck 5 V | **TPS54202** (TI), SOT-23-6 | **oui** : entrée 4,5 à 28 V (arrêt à ~3,7 V), 2 A, 500 kHz, **fonctionne à 100 % de rapport cyclique** donc supporte une 2S déchargée vers 6 V |
+| LDO 3,3 V | AP2112K-3.3 (600 mA) ou AMS1117-3.3 (SOT-223) | non |
+| MCU | Voir AN4488 : 100 nF par broche VDD, ≥ 4,7 µF (10 µF typique) pour le boîtier, VDDA : 100 nF + 1 µF, VCAP1/VCAP2 : 2 × 2,2 µF faible ESR, VBAT relié à VDD par 100 nF | **oui** (ST AN4488) |
+| USB / batterie | Deux diodes Schottky en OU : VBUS → 5V_SYS et sortie buck → 5V_SYS | non |
+
+Points à trancher à la revue :
+- **Chute des Schottky (~0,3 V)** : 5V_SYS vaudrait ~4,7 V. Vérifier la plage d'alimentation du RP1. Sinon, diode idéale (MOSFET) ou buck réglé un peu plus haut.
+- **Le deuxième Schottky** (sortie buck → 5V_SYS) empêche l'USB seul de réalimenter le buck à l'envers par sa diode interne et de mettre du 4,4 V sur les pastilles batterie.
+- **Échauffement du LDO** : avec 5 V → 3,3 V, il dissipe 1,7 V × courant. À 200 mA, 0,34 W : trop pour un SOT-23-5 sans cuivre, acceptable en SOT-223 sur un plan de cuivre. Alternative : un deuxième buck 3,3 V.
+- **Bilan de courant (estimation à mesurer)** : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, futures capteurs ≈ 50 mA : total ≈ 0,3 à 0,5 A, très en dessous des 2 A du buck.
+- **Découplage d'entrée** : 22 µF céramique (X5R, ≥ 16 V, tenir compte de la baisse de capacité sous tension) + 100 nF au plus près du buck.
 
 ## Choix des connecteurs
 
