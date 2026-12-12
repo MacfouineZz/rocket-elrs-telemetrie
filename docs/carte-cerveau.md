@@ -72,8 +72,8 @@ Batterie 2S ─ PTC ─ TVS ─ MOSFET P (inversion) ─ buck 5 V ─ Schottky �
 | Buck 5 V | TPS54202, SOT-23-6 : entrée 4,5 à 28 V, 2 A, 500 kHz, fonctionne à 100 % de rapport cyclique, Vref 0,596 V | **[V]** |
 | Retour du buck | R haut 76,8 kΩ / R bas 10 kΩ → Vout = 0,596 × (1 + 7,68) ≈ **5,17 V** ; avec Vref 0,581 à 0,611 V : 5,04 à 5,30 V. Après le Schottky (≈ 0,25 à 0,4 V) : **≈ 4,6 à 5,05 V au RP1**, dans sa plage 4,5-5,5 V. Avec 4,96 V on aurait pu descendre à 4,43 V. LDO : entrée max 5,5 V, donc 5,30 V est accepté | calcul (Vref vérifiée) |
 | LDO 3,3 V | TLV755P-3.3, 500 mA, entrée 1,45 à 5,5 V, stable avec 1 µF céramique, dropout ≤ 238 mV à 500 mA. SOT-23-5 : 60,3 °C/W seulement pour la version DYD (avec pastille thermique) | **[V]** |
-| Inversion de polarité | MOSFET P (ex. AO3401A, Vgs max ±12 V) | [C] |
-| TVS | SMAJ9.0A (tenue 9 V, adaptée à 8,4 V max) | [C] |
+| Inversion de polarité | **AO3401A** (SOT-23) : Vds −30 V, **Vgs ±12 V** (la batterie met 8,4 V sur la grille : OK), Id −4 A, Rds(on) < 50 mΩ à −10 V (< 85 mΩ à −2,5 V) | **[V]** |
+| TVS | **SMAJ9.0A** : tenue 9 V, claquage 10 à 11,1 V, écrêtage 15,4 V (batterie 8,4 V max : OK) | **[V]** |
 | Fusible | PTC ≈ 1 A de tenue (carte seule ≈ 0,5 A) | [C] |
 | OU USB / batterie | 2 Schottky (SS14 ou équivalent en SOD-123FL) | [C] |
 | Inductance du buck | Valeur et courant de saturation à prendre dans l'exemple d'application de la datasheet (§7.2) | à faire |
@@ -91,7 +91,7 @@ Bilan de courant (estimation à mesurer) : MCU ≈ 100 mA, flash et LED ≈ 30 m
 
 - Éjection : **signaux 3,3 V seulement**. FIRE a une résistance série et un pull-down de 10 kΩ, protection ESD sur les lignes. La carte d'éjection est alimentée directement par la batterie (fiche à part : `carte-ejection.md`).
 - Batterie : grosses pastilles de soudure BAT+ et BAT− avec point d'accroche du câble, polarité en sérigraphie.
-- USB-C : prise à 16 broches (données + alimentation), 5,1 kΩ sur CC1 et CC2, protection ESD (USBLC6-2SC6 [C]).
+- USB-C : prise à 16 broches (données + alimentation), 5,1 kΩ sur CC1 et CC2, protection ESD (**USBLC6-2SC6** [V], SOT-23-6 : broches 1 et 6 = I/O1, 3 et 4 = I/O2, 2 = GND, 5 = VBUS ; D+/D− passent par ses broches, composant au plus près du connecteur).
 - Pastilles : UART3, UART4, SWD (3V3, SWDIO, SWCLK, GND, RST), IO1 à IO5, avec noms en sérigraphie.
 
 ## 6. Pourquoi des pastilles SWD
@@ -100,7 +100,7 @@ SWD est un port de programmation et de débogage à 2 fils. Il sert de **secours
 
 ## 7. Mémoire
 
-W25Q128JV (128 Mbit, SPI) en SOIC-8, facile à souder à la main [C]. 100 nF au plus près, broches /WP et /HOLD tirées à 3,3 V par résistances pour le mode SPI simple.
+**W25Q128JV** (128 Mbit) en SOIC-8 208 mil **[V]**. Brochage : 1 /CS, 2 DO, 3 /WP, 4 GND, 5 DI, 6 CLK, 7 /HOLD, 8 VCC. Pour une flash à QE = 0 (code « IM »), la broche /HOLD est active : la **tirer à 3,3 V** par 10 kΩ, comme /WP, sinon elle peut figer la flash. Avec le code « IQ » (QE = 1), elles deviennent IO2/IO3 : tirage toujours sans danger. 100 nF au plus près.
 
 ## 8. Marquage de la carte (sérigraphie)
 
