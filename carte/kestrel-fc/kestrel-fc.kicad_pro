@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "filename": "kestrel-fc.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_through_hole_diameter": 0.2,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_copper_edge_clearance": 0.3,
+        "min_via_diameter": 0.45,
+        "min_text_height": 0.8
+      }
+    }
+  },
+  "schematic": {
+    "drawing": {
+      "default_text_size": 1.27
+    }
+  },
+  "sheets": [
+    [
+      "b73b642f-4e68-4f32-b7b9-bb051b10bc84",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}

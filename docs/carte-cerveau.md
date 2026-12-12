@@ -2,6 +2,10 @@
 
 Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende : **[V]** vérifié dans une source consultée pendant la conception (datasheet ou symbole KiCad issu des données ST) ; **[C]** candidat de l'auteur, à vérifier sur datasheet avant d'acheter.
 
+## 0. Schéma
+
+`carte/kestrel-fc/` : `kestrel-fc.kicad_sch` (**une feuille A3**, zones bleues avec titres : ALIMENTATION, USB-C, MEMOIRE, STATUS LED, PUCE, CONNECTEURS, EJECTION, PROGRAMMATION), `kestrel-fc.pdf`, `bom.csv`. Généré par `gen_sch.py` (symboles réels des bibliothèques KiCad, connexions par étiquettes globales). Contrôles : ERC KiCad à 0 violation ; `verif_netlist.py` compare la netlist exportée aux intentions (0 écart) ; le brochage du MCU du schéma est identique à la table du §3. 92 symboles, 81 nets. Valeurs des composants affichées sous la forme « boîtier valeur » (0603 100nF). Les 13 broches inutilisées du MCU portent une croix « non connecté ».
+
 ## 1. Décisions (12.12.2026)
 
 | Sujet | Choix |
@@ -70,15 +74,15 @@ Batterie 2S ─ PTC ─ TVS ─ MOSFET P (inversion) ─ buck 5 V ─ Schottky �
 | Étage | Composant | Statut |
 |---|---|---|
 | Buck 5 V | TPS54202, SOT-23-6 : entrée 4,5 à 28 V, 2 A, 500 kHz, fonctionne à 100 % de rapport cyclique, Vref 0,596 V | **[V]** |
-| Retour du buck | R haut 76,8 kΩ / R bas 10 kΩ → Vout = 0,596 × (1 + 7,68) ≈ **5,17 V** ; avec Vref 0,581 à 0,611 V : 5,04 à 5,30 V. Après le Schottky (≈ 0,25 à 0,4 V) : **≈ 4,6 à 5,05 V au RP1**, dans sa plage 4,5-5,5 V. Avec 4,96 V on aurait pu descendre à 4,43 V. LDO : entrée max 5,5 V, donc 5,30 V est accepté | calcul (Vref vérifiée) |
+| Retour du buck | Schéma de référence TI (fig. 7-1) : R2 = 100 kΩ (haut), R3 = 13 kΩ (bas, 13,3 kΩ chez TI pour 5 V), R1 = 49,9 Ω de test de boucle, C 75 pF en parallèle de R2 → Vout = 0,596 × (1 + 100/13) ≈ **5,18 V** ; avec Vref 0,581 à 0,611 V : 5,05 à 5,31 V. Après le Schottky (≈ 0,25 à 0,4 V) : **≈ 4,65 à 5,05 V au RP1**, dans sa plage 4,5-5,5 V. LDO : entrée max 5,5 V, donc 5,31 V est accepté | **[V]** schéma TI + calcul |
 | LDO 3,3 V | TLV755P-3.3, 500 mA, entrée 1,45 à 5,5 V, stable avec 1 µF céramique, dropout ≤ 238 mV à 500 mA. SOT-23-5 : 60,3 °C/W seulement pour la version DYD (avec pastille thermique) | **[V]** |
 | Inversion de polarité | **AO3401A** (SOT-23) : Vds −30 V, **Vgs ±12 V** (la batterie met 8,4 V sur la grille : OK), Id −4 A, Rds(on) < 50 mΩ à −10 V (< 85 mΩ à −2,5 V) | **[V]** |
 | TVS | **SMAJ9.0A** : tenue 9 V, claquage 10 à 11,1 V, écrêtage 15,4 V (batterie 8,4 V max : OK) | **[V]** |
 | Fusible | PTC ≈ 1 A de tenue (carte seule ≈ 0,5 A) | [C] |
 | OU USB / batterie | 2 Schottky (SS14 ou équivalent en SOD-123FL) | [C] |
-| Inductance du buck | Valeur et courant de saturation à prendre dans l'exemple d'application de la datasheet (§7.2) | à faire |
+| Inductance du buck | **10 µH**, courant de saturation ≥ 2 A (TI : 15 µH pour 28 V ; avec 8,4 V maximum, L min = 5,18 × (8,4 − 5,18) / (8,4 × 0,3 × 2 × 500 kHz) ≈ 6,6 µH). Condensateurs TI : entrée 10 µF + 0,1 µF, BOOT 0,1 µF, sortie 2 × 22 µF | **[V]** TI §7.2 + calcul ; référence du composant à choisir |
 
-Bilan de courant (estimation à mesurer) : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, capteurs ≈ 50 mA, soit ≈ 0,3 à 0,5 A. Le LDO dissipe (4,7 − 3,3) V × courant 3,3 V : ≈ 0,2 W à 150 mA, d'où le choix de la version DYD avec pastille thermique et du cuivre dessous.
+Bilan de courant (estimation à mesurer) : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, capteurs ≈ 50 mA, soit ≈ 0,3 à 0,5 A. Le LDO dissipe (4,7 − 3,3) V × courant 3,3 V : ≈ 0,2 W à 150 mA. **Le schéma utilise le TLV75533PDBV (SOT-23-5 sans pastille thermique)** : le 60,3 °C/W de TI est celui de la version DYD ; la résistance thermique du DBV n'a pas été lue. Du cuivre dessous, et si l'échauffement est trop élevé : version DYD (empreinte à créer) ou deuxième buck.
 
 ## 5. Connecteurs (tous JST-GH 1,25 mm, SMD, à vérifier sur LCSC) [C]
 
