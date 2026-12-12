@@ -1,8 +1,14 @@
-# KESTREL-FC : schéma de la carte cerveau
+# KESTREL-FC : carte cerveau (schéma + PCB)
 
-- `kestrel-fc.kicad_sch` / `.kicad_pro` : à ouvrir dans KiCad 10 (une feuille A3, zones fonctionnelles).
-- `kestrel-fc.pdf` : export du schéma.
-- `bom.csv` : liste des composants (référence ; valeur ; empreinte ; description).
-- `gen_sch.py` : génère le schéma (`python3 gen_sch.py`). `symlib.py` lit les symboles KiCad. `verif_netlist.py` compare la netlist KiCad aux intentions.
-- Les connexions sont des étiquettes de net : deux broches portant le même nom sont reliées.
-- Pas encore de PCB : prochaine étape après relecture du schéma.
+- `kestrel-fc.kicad_sch` / `.kicad_pcb` / `.kicad_pro` : projet KiCad 10 (schéma sur une feuille A3, PCB 33 × 33 mm 4 couches).
+- `kestrel-fc.pdf` : export du schéma. `bom.csv` : liste des composants.
+- `fabrication/` : `kestrel-fc_gerbers.zip` (Gerbers + perçage), aperçus SVG dessus/dessous.
+- `rapports/` : ERC et DRC.
+- `gen_sch.py` génère le schéma ; `gen_pcb.py` génère le PCB (placement) ; `route_pcb.py --import-only` importe le routage ; `chaine_pcb.sh` enchaîne tout (+ DRC + Gerbers). `symlib.py` lit les symboles KiCad ; `verif_netlist.py` compare la netlist KiCad aux intentions.
+
+## Refaire le routage (Freerouting)
+1. `python3 gen_pcb.py`, puis exporter le DSN (`pcbnew.ExportSpecctraDSN`) vers `routage/kestrel-fc.dsn`.
+2. `FREEROUTING__ROUTER__OPTIMIZER__ENABLED=false freerouting-cli -de routage/kestrel-fc.dsn -do routage/kestrel-fc.ses -mp 12 -l en` (environ 5 minutes ; **sans cette variable l'optimiseur tourne plus de 30 minutes**).
+3. `./chaine_pcb.sh`.
+
+Les règles (piste 0,15 mm, isolation 0,127 mm, via 0,45/0,2 mm, classe « Puissance » 0,25 mm) sont dans `kestrel-fc.kicad_pro`, écrit par `gen_sch.py`.

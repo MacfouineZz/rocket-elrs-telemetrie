@@ -30,6 +30,8 @@ Capteurs ─> carte cerveau ─UART CRSF─> RP1 ~~2,4 GHz~~> Micro TX ─CRSF�
   - [ ] Journal CSV, tests de portée
 - [ ] Phase 2 : firmware de vol sur carte de développement
 - [ ] Phase 3 : carte cerveau
+  - [x] Fiche de conception, schéma KiCad (ERC 0), PCB 4 couches 33 × 33 mm routé (DRC 0 erreur), Gerbers générés
+  - [ ] Relecture par l'auteur, vérification JLCPCB, choix des références, commande
 - [ ] Phase 4 : carte capteurs
 - [ ] Phase 5 : carte d'éjection
 - [ ] Phase 6 : intégration et vol
@@ -43,7 +45,7 @@ Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prend
 | `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
 | `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `carte-cerveau.md` (fiche de conception de la carte), `journal.md`, `generer_plan.py` (génère le PDF) |
 | `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
-| `carte/kestrel-fc/` | Schéma KiCad de la carte cerveau (`kestrel-fc.kicad_sch`, PDF, BOM, générateur Python) |
+| `carte/kestrel-fc/` | Carte cerveau : schéma et PCB KiCad (`kestrel-fc.kicad_sch`, `.kicad_pcb`), PDF, BOM, Gerbers (`fabrication/`), scripts générateurs |
 | `vol/`, `tests/` | À venir : firmware, tests |
 
 ## Démarrer (phase 1)

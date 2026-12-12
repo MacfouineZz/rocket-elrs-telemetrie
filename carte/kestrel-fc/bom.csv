@@ -90,4 +90,4 @@ U2;TLV75533;Package_TO_SOT_SMD:SOT-23-5;LDO 3,3 V 500 mA
 U3;USBLC6-2SC6;Package_TO_SOT_SMD:SOT-23-6;ESD USB
 U4;W25Q128JVS;Package_SO:SOIC-8_5.3x5.3mm_P1.27mm;Flash SPI 128 Mbit
 U5;STM32F405RGT6;Package_QFP:LQFP-64_10x10mm_P0.5mm;Microcontrôleur
-Y1;8MHz 3225;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;Quartz 8 MHz (charge à confirmer)
+Y1;8MHz 3225;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;Quartz 8 MHz, 4 pastilles : 1 et 3 = quartz, 2 et 4 = boîtier à la masse (charge à confirmer)

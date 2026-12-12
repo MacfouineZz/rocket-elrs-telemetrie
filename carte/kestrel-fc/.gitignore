@@ -1,0 +1,8 @@
+__pycache__/
+*.kicad_prl
+routage/*.log
+routage/essai_*
+routage/suite*
+routage/vbus*
+routage/essais.*
+rapports/*.rpt.bak

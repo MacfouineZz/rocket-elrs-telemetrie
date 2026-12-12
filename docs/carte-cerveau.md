@@ -6,6 +6,17 @@ Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende
 
 `carte/kestrel-fc/` : `kestrel-fc.kicad_sch` (**une feuille A3**, zones bleues avec titres : ALIMENTATION, USB-C, MEMOIRE, STATUS LED, PUCE, CONNECTEURS, EJECTION, PROGRAMMATION), `kestrel-fc.pdf`, `bom.csv`. Généré par `gen_sch.py` (symboles réels des bibliothèques KiCad, connexions par étiquettes globales). Contrôles : ERC KiCad à 0 violation ; `verif_netlist.py` compare la netlist exportée aux intentions (0 écart) ; le brochage du MCU du schéma est identique à la table du §3. 92 symboles, 81 nets. Valeurs des composants affichées sous la forme « boîtier valeur » (0603 100nF). Les 13 broches inutilisées du MCU portent une croix « non connecté ».
 
+## 0 bis. PCB
+
+`carte/kestrel-fc/kestrel-fc.kicad_pcb` : **33 × 33 mm, 4 couches** (F.Cu signal + masse, In1.Cu plan de masse, In2.Cu signal, B.Cu signal + masse), 88 empreintes, 819 pistes, 136 vias, 4 trous M2 à 30 × 30 mm. Généré par `gen_pcb.py` depuis la netlist du schéma, routé par Freerouting (`routage/`), fabrication dans `fabrication/` (Gerbers + perçage zippés, aperçus SVG). Chaîne complète : `./chaine_pcb.sh`.
+
+- **DRC KiCad : 0 erreur, 0 pastille non reliée**, 81 avertissements de sérigraphie (textes qui se touchent ou passent sur le cuivre, cosmétiques). Je n'ai pas relu les Gerbers dans une visionneuse.
+- **Règles** : piste 0,15 mm et isolation 0,127 mm, via 0,45/0,2 mm ; rails d'alimentation (VBAT, +5V, +3V3, VBUS, buck) en 0,25 mm. **À confirmer sur la page des capacités JLCPCB 4 couches avant de commander** (je n'ai pas relu leur page ; ce sont les valeurs standard que je connais).
+- **Disposition** : face avant = connecteurs sur les bords (USB-C à gauche, CAPTEURS en haut, RP1 et GPS à droite, EJECTION et pastilles batterie en bas), STM32 au centre, boutons, LED ; face arrière = tous les passifs, la flash, le buck et le LDO. Le blindage de l'USB-C dépasse de 1,1 mm du bord gauche.
+- **Densité** : environ 60 % de la surface des deux faces est occupée. Avec les règles à 0,2 mm / 0,15 mm, Freerouting laissait 1 à 5 liaisons non routées dans toutes les variantes ; à 0,15 / 0,127 il termine à 0.
+- **Défauts connus** : (1) trous M2 à 30 × 30 mm : 0,4 mm de matière entre trou et bord (fragile, voir §2) ; (2) 4 avertissements de distance trou/pastille de l'USB-C sont tolérés à 0,19 mm (limite de l'empreinte GCT, 0,194 mm) ; (3) les noms des pastilles de test sont à 1 mm de haut et se chevauchent par endroits ; (4) 19 pastilles de test de 1 mm, dont une partie sur la face avant ; (5) pas de plan d'alimentation : les rails sont routés en pistes ; (6) le LDO TLV75533PDBV est en SOT-23-5 sans pastille thermique.
+- **Pas encore fait** : relecture du PCB dans KiCad par l'utilisateur, vérification des Gerbers, choix définitif des références (USB-C, JST-GH, quartz), commande.
+
 ## 1. Décisions (12.12.2026)
 
 | Sujet | Choix |
@@ -54,13 +65,13 @@ Choix de l'auteur : carte 33 × 33 mm, trous à 30 × 30 mm. Géométrie : centr
 | Flash SPI2 | SCK PB13 (34), MISO PB14 (35), MOSI PB15 (36), CS PB12 (33) | |
 | Capteurs I²C | I2C1 SCL PB6 (58), SDA PB7 (59) | |
 | Capteurs SPI | SPI1 SCK PA5 (21), MISO PA6 (22), MOSI PA7 (23) | |
-| Capteurs CS1 / CS2 / INT | PA4 (20), PC4 (24), PC5 (25) | |
+| Capteurs CS1 / CS2 / INT | PA4 (20), PC4 (24), PC12 (53) | INT était PC5 (25) : déplacée sur PC12, plus proche du connecteur capteurs, pour le routage |
 | 5 GPIO libres (pastilles) | PA0 (14), PA1 (15), PB0 (26), PB1 (27), PC1 (9) | Tous ADC ; PA0/PA1 aussi TIM2/TIM5, PB0/PB1 aussi TIM3 |
 | Mesure batterie | PC0 (8), ADC1_IN10 | Pont diviseur |
 | LED programmable | PA8 (41) | |
 | Éjection FIRE / ARM / CONT / réserve | PC8 (39) / PC9 (40) / PC3 (11, ADC) / PC2 (10, ADC) | |
 | Alimentation | VDD 19, 32, 48, 64 ; VDDA 13 ; VSSA 12 ; VSS 18, 63 ; VBAT 1 ; VCAP_1 31 ; VCAP_2 47 | |
-| Non utilisées | PC13, PC14, PC15, PA15, PB3, PB4, PB5, PB8, PB9, PC12, PD2 | PA15, PB3, PB4 servent au JTAG au démarrage : à éviter |
+| Non utilisées | PC13, PC14, PC15, PC5, PA15, PB3, PB4, PB5, PB8, PB9, PD2 | PA15, PB3, PB4 servent au JTAG au démarrage : à éviter |
 
 Découplage [V] (ST AN4488) : 100 nF par broche VDD, au moins 4,7 µF (10 µF typique) pour le boîtier, VDDA : 100 nF + 1 µF, VCAP_1 et VCAP_2 : 2,2 µF chacun à faible ESR (< 2 Ω), VBAT : 100 nF vers VDD.
 
