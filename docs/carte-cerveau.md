@@ -7,11 +7,11 @@ Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende
 | Sujet | Choix |
 |---|---|
 | Nom / version | KESTREL-FC, V0.1 (nom provisoire) |
-| Format | Carte de contrôleur de vol de drone, **33 × 33 mm maximum** |
-| Fixations | **À trancher** : voir §2 |
+| Format | Carte de contrôleur de vol de drone, **33 × 33 mm** (côté maximum 33 mm) |
+| Fixations | **4 trous à 30 × 30 mm d'entraxe, en M2 (trou 2,2 mm)** : voir §2 pour le risque |
 | MCU | STM32F405RGT6, LQFP64 |
 | Batterie | LiPo 2S uniquement (6 à 8,4 V) |
-| 5 V | environ 5 V pour le RP1 (Schottky : ≈ 4,7 V) |
+| 5 V | RP1 : **4,5 à 5,5 V** (confirmé par l'auteur) ; buck réglé à ≈ 5,17 V pour garder de la marge après le Schottky |
 | UART | 4 : UART1 = RP1 (JST-GH 4), UART2 = GPS futur (JST-GH 4), UART3 et UART4 = pastilles |
 | GPIO libres | 5 pastilles, toutes avec ADC (capteurs de pression, accéléromètre analogique, etc.) |
 | Capteurs | carte séparée reliée par **un connecteur JST-GH 12 broches** (le même connecteur sera sur l'autre carte) |
@@ -24,16 +24,14 @@ Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende
 | Composants | 0603 minimum, des deux côtés, soudure à l'air chaud |
 | Marquage | nom, version, polarité batterie, noms des pastilles |
 
-## 2. Point bloquant : les trous de fixation
+## 2. Fixations : 30 × 30 mm dans une carte de 33 mm (risque assumé)
 
-La norme drone « 30,5 × 30,5 mm » suppose une carte d'au moins 36 mm. Dans une carte de 33 mm, des trous M3 (3,2 mm) à 30,5 mm d'entraxe seraient à 1,25 mm du bord : le trou sortirait de la carte. Même en 30 × 30 et en M2, il resterait moins de 0,5 mm de matière.
+Choix de l'auteur : carte 33 × 33 mm, trous à 30 × 30 mm. Géométrie : centre des trous à **1,5 mm du bord**. Un trou M3 (3,2 mm) sortirait de la carte, donc on prend du **M2 (trou de 2,2 mm)** : il reste **0,4 mm de matière** entre le trou et le bord.
 
-Options :
-- **A (proposée) :** carte 33 × 33 mm, trous M3 à **20 × 20 mm** (standard des petits contrôleurs de vol), à 6,5 mm des bords.
-- **B :** carte de 36 mm avec 30,5 mm d'entraxe, mais dépasse ta limite de 33 mm.
-- **C :** carte 33 × 33 mm sans trous standards (fixation propre à la fusée).
-
-Hypothèse retenue dans la suite : **A**.
+- C'est **fragile** : le FR4 peut se fendre au serrage ou aux vibrations. Mettre des entretoises M2 en nylon, serrer à la main, ne pas mettre de cuivre ni de composant à moins de 1,5 mm du trou.
+- Les entretoises (≈ 4 mm de diamètre) dépassent de 0,5 mm du bord de la carte : à prévoir pour le diamètre du tube.
+- À vérifier dans les règles de fabrication JLCPCB (distance trou-bord pour 4 couches) avant de commander.
+- **Repli si ça ne tient pas :** 4 trous M3 à 20 × 20 mm (à 6,5 mm des bords), plus robustes.
 
 ## 3. Brochage du STM32F405RGT6 (LQFP64) — [V] numéros et fonctions alternatives d'après le symbole KiCad de ST
 
@@ -72,7 +70,7 @@ Batterie 2S ─ PTC ─ TVS ─ MOSFET P (inversion) ─ buck 5 V ─ Schottky �
 | Étage | Composant | Statut |
 |---|---|---|
 | Buck 5 V | TPS54202, SOT-23-6 : entrée 4,5 à 28 V, 2 A, 500 kHz, fonctionne à 100 % de rapport cyclique, Vref 0,596 V | **[V]** |
-| Retour du buck | R haut 73,2 kΩ / R bas 10 kΩ → Vout = 0,596 × (1 + 7,32) ≈ 4,96 V (calcul sur Vref vérifiée) | calcul à reprendre en revue |
+| Retour du buck | R haut 76,8 kΩ / R bas 10 kΩ → Vout = 0,596 × (1 + 7,68) ≈ **5,17 V** ; avec Vref 0,581 à 0,611 V : 5,04 à 5,30 V. Après le Schottky (≈ 0,25 à 0,4 V) : **≈ 4,6 à 5,05 V au RP1**, dans sa plage 4,5-5,5 V. Avec 4,96 V on aurait pu descendre à 4,43 V. LDO : entrée max 5,5 V, donc 5,30 V est accepté | calcul (Vref vérifiée) |
 | LDO 3,3 V | TLV755P-3.3, 500 mA, entrée 1,45 à 5,5 V, stable avec 1 µF céramique, dropout ≤ 238 mV à 500 mA. SOT-23-5 : 60,3 °C/W seulement pour la version DYD (avec pastille thermique) | **[V]** |
 | Inversion de polarité | MOSFET P (ex. AO3401A, Vgs max ±12 V) | [C] |
 | TVS | SMAJ9.0A (tenue 9 V, adaptée à 8,4 V max) | [C] |
@@ -117,12 +115,12 @@ W25Q128JV (128 Mbit, SPI) en SOIC-8, facile à souder à la main [C]. 100 nF au 
 - **Centre :** STM32 ; quartz à moins de 5 mm ; condensateurs de découplage au dos, sous les broches.
 - **Flash** près du MCU, côté SPI2 ; **LDO** entre le buck et le MCU, sur du cuivre.
 - **Au dos :** pastilles UART3, UART4, SWD, IO1-IO5, LED et boutons BOOT/RST accessibles.
+- **Trous M2 :** zone d'exclusion de 1,5 mm autour de chaque trou, rien dans les coins.
 - **Couches :** signal / masse / alimentations / signal ; plan de masse continu sous le MCU, la flash et l'USB.
 
 ## 10. Points ouverts
 
-1. Fixations : option A (20 × 20) acceptée ?
+1. Fixations M2 à 30 × 30 : vérifier la règle trou-bord de JLCPCB ; repli en M3 20 × 20.
 2. Valeur des condensateurs du quartz (dépend du quartz choisi, formule dans la datasheet).
 3. Version exacte du LDO et du connecteur USB-C (disponibilité LCSC).
-4. Plage d'alimentation et consommation du RP1 (fiche constructeur).
-5. Nom définitif de la carte.
+4. Consommation du RP1 (la plage 4,5-5,5 V est confirmée).
