@@ -41,7 +41,7 @@ Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prend
 | Dossier | Contenu |
 |---|---|
 | `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
-| `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `journal.md`, `generer_plan.py` (génère le PDF) |
+| `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `carte-cerveau.md` (fiche de conception de la carte), `journal.md`, `generer_plan.py` (génère le PDF) |
 | `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
 | `vol/`, `carte/`, `tests/` | À venir : firmware, scripts PCB, tests |
 
