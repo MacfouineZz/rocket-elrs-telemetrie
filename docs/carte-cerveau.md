@@ -14,7 +14,8 @@ Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de co
 | UART | 4 |
 | Ports libres | 5 (GPIO sur pastilles) |
 | Capteurs | sur une carte séparée, plus tard, non traités ici |
-| Sortie pyro | 1 voie d'éjection |
+| Sortie pyro | 1 voie d'éjection : **simple connecteur** vers une petite carte MOSFET séparée (à faire plus tard) |
+| Couches | **4** (plan de masse continu, routage plus facile, un peu plus cher) |
 | Débogage | LED |
 | Mémoire | Flash SPI 128 Mbit |
 | Programmation | USB-C, mode DFU (sans programmateur) |
@@ -34,16 +35,27 @@ Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de co
 | Flash | W25Q128JV sur SPI | Journal de vol, découplage au plus près |
 | UART | 4 × (TX, RX) sur pastilles ou connecteurs | Un pour le RP1 (CRSF, 420 000 bauds), un GPS plus tard, un debug |
 | Ports libres | 5 GPIO sur pastilles | Garder aussi SPI et I²C accessibles pour la carte capteurs |
-| Sortie éjection | MOSFET N logic-level, pull-down de grille 10 kΩ, vers connecteur | Voir ci-dessous |
+| Connecteur éjection | Connecteur 5 ou 6 broches vers la carte MOSFET : GND, VBAT, FIRE, ARM (état), CONT (mesure de continuité) | Aucun courant d'allumeur ne passe par la carte cerveau. Voir ci-dessous |
 | Débogage | 3 ou 4 LED avec résistances, SWD en pastilles, bouton BOOT, bouton RESET | |
 
-## Sortie d'éjection (principes)
+## Sortie d'éjection : connecteur vers une carte MOSFET séparée
 
-- La sortie est **coupée par défaut** : pull-down de grille, broche du MCU en entrée au démarrage.
-- **Armement matériel** séparé du logiciel : cavalier ou interrupteur sur l'alimentation de la charge. Cavalier retiré = aucun tir possible.
-- **Test de continuité** de l'allumeur à très faible courant, sans le déclencher. Courant maximal à confirmer sur la fiche de l'allumeur utilisé.
-- Capacité ou piste large pour que le tir ne fasse pas redémarrer le MCU.
-- Essais **uniquement avec une LED ou une résistance**. Jamais de vraie charge sans encadrement d'un club agréé (en France : Planète Sciences).
+La carte cerveau ne commute **aucun courant d'allumeur**. Elle envoie seulement des signaux logiques 3,3 V à la carte d'éjection, qui portera le MOSFET et la charge (à concevoir plus tard).
+
+Côté carte cerveau :
+- **FIRE** : sortie du MCU avec résistance série et **pull-down de 10 kΩ** : la ligne reste à zéro si le MCU redémarre, plante, ou si le connecteur est débranché. Broche en entrée au démarrage.
+- **ARM** : entrée qui lit l'état de l'armement matériel (cavalier ou interrupteur sur la carte d'éjection).
+- **CONT** : entrée ADC qui lit la continuité de l'allumeur, mesurée par la carte d'éjection à très faible courant, sans déclencher.
+- **VBAT** et **GND** vers la carte d'éjection pour l'alimenter, avec protection (fusible ou PTC) sur la carte cerveau.
+- Protection ESD sur les lignes du connecteur.
+
+Principes pour la future carte d'éjection : sortie coupée par défaut, armement matériel séparé du logiciel (cavalier retiré = aucun tir possible), pull-down de grille, courant de l'allumeur à confirmer sur sa fiche, découplage pour qu'un tir ne redémarre pas le MCU.
+
+Sécurité : essais **uniquement avec une LED ou une résistance**. Jamais de vraie charge sans encadrement d'un club agréé (en France : Planète Sciences).
+
+## Empilement 4 couches (proposition)
+
+Signal / masse / alimentations / signal. Plan de masse continu sous le MCU, la flash et l'USB, paire D+/D− courte et sur la couche voisine de la masse.
 
 ## Brochage provisoire (à vérifier sur datasheet)
 
@@ -58,7 +70,7 @@ Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de co
 | SPI2 (flash) | PB12 à PB15 |
 | SPI1 + I²C1 (futurs capteurs) | libres, sur pastilles |
 | ADC batterie | PC0 ou PA4 |
-| Sortie éjection | une GPIO à choisir (sans fonction au boot) |
+| FIRE / ARM / CONT | une sortie, une entrée, une entrée ADC (GPIO sans fonction au boot) |
 | LED | 3 à 4 GPIO |
 
 ## Plan de travail
@@ -71,8 +83,7 @@ Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de co
 
 ## Points ouverts
 
-- La sortie éjection est-elle un MOSFET **sur cette carte** ou un simple signal vers la carte d'éjection séparée ?
-- « 5 ports libres » : 5 GPIO, ou 5 connecteurs ? (hypothèse retenue : 5 GPIO)
-- Courant de l'allumeur visé.
-- Hauteur maximale de la pile de cartes dans la fusée.
-- Nombre de couches : 2 (moins cher) ou 4 (routage plus facile).
+- Type de connecteur (JST-GH 6 broches ? JST-SH ?) et brochage définitif.
+- Courant de l'allumeur visé (pour dimensionner la future carte d'éjection et le fusible).
+- Hauteur maximale de la pile de cartes dans la fusée (plus tard).
+- Fabricant et empilement exact des 4 couches (JLCPCB ou autre).
