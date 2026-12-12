@@ -35,18 +35,18 @@ Statut : **brouillon, rien n'est dessiné ni commandé.** Les références de co
 | Flash | W25Q128JV sur SPI | Journal de vol, découplage au plus près |
 | UART | 4 × (TX, RX) sur pastilles ou connecteurs | Un pour le RP1 (CRSF, 420 000 bauds), un GPS plus tard, un debug |
 | Ports libres | 5 GPIO sur pastilles | Garder aussi SPI et I²C accessibles pour la carte capteurs |
-| Connecteur éjection | Connecteur 5 ou 6 broches vers la carte MOSFET : GND, VBAT, FIRE, ARM (état), CONT (mesure de continuité) | Aucun courant d'allumeur ne passe par la carte cerveau. Voir ci-dessous |
+| Connecteur éjection | JST-GH 5 broches vers la carte MOSFET : GND, FIRE, ARM (état), CONT (mesure de continuité), 1 réserve | Signaux seulement, aucun courant d'allumeur. Voir ci-dessous |
 | Débogage | 3 ou 4 LED avec résistances, SWD en pastilles, bouton BOOT, bouton RESET | |
 
 ## Sortie d'éjection : connecteur vers une carte MOSFET séparée
 
-La carte cerveau ne commute **aucun courant d'allumeur**. Elle envoie seulement des signaux logiques 3,3 V à la carte d'éjection, qui portera le MOSFET et la charge (à concevoir plus tard).
+La carte cerveau ne commute **aucun courant d'allumeur**. Elle envoie seulement des signaux logiques 3,3 V à la carte d'éjection, qui portera le MOSFET et l'allumeur électrique (à concevoir plus tard). Un allumeur par charge pyro.
 
 Côté carte cerveau :
 - **FIRE** : sortie du MCU avec résistance série et **pull-down de 10 kΩ** : la ligne reste à zéro si le MCU redémarre, plante, ou si le connecteur est débranché. Broche en entrée au démarrage.
 - **ARM** : entrée qui lit l'état de l'armement matériel (cavalier ou interrupteur sur la carte d'éjection).
 - **CONT** : entrée ADC qui lit la continuité de l'allumeur, mesurée par la carte d'éjection à très faible courant, sans déclencher.
-- **VBAT** et **GND** vers la carte d'éjection pour l'alimenter, avec protection (fusible ou PTC) sur la carte cerveau.
+- **Pas de VBAT sur ce connecteur** : un allumeur électrique demande en général de l'ordre de 1 à 3 A (à confirmer sur sa fiche), trop pour un connecteur de signal. La carte d'éjection est alimentée **directement par la batterie** (fil en Y ou connecteur de puissance dédié, pas par la carte cerveau).
 - Protection ESD sur les lignes du connecteur.
 
 Principes pour la future carte d'éjection : sortie coupée par défaut, armement matériel séparé du logiciel (cavalier retiré = aucun tir possible), pull-down de grille, courant de l'allumeur à confirmer sur sa fiche, découplage pour qu'un tir ne redémarre pas le MCU.
@@ -56,6 +56,19 @@ Sécurité : essais **uniquement avec une LED ou une résistance**. Jamais de vr
 ## Empilement 4 couches (proposition)
 
 Signal / masse / alimentations / signal. Plan de masse continu sous le MCU, la flash et l'USB, paire D+/D− courte et sur la couche voisine de la masse.
+
+## Choix des connecteurs
+
+| Usage | Connecteur | Raison |
+|---|---|---|
+| Éjection (signaux) | JST-GH 1,25 mm, 5 broches | Standard des contrôleurs de vol, verrouillé, courant faible suffisant |
+| UART du RP1 (5 V, GND, TX, RX) | JST-GH 1,25 mm, 4 broches | Même famille, facile à trouver en câble |
+| Autres UART | Pastilles à souder (ou JST-GH 4 broches si la place le permet) | Gain de place |
+| Batterie 2S | Grosses pastilles de soudure pour le fil batterie, avec un point d'accroche du câble | Standard FC, aucune pièce de puissance à commander |
+| USB-C | Prise USB-C 16 broches (données + alimentation) | Une prise « alim seule » à 6 broches ne permet pas la programmation |
+| SWD, 5 GPIO | Pastilles à souder | Demandé |
+
+Les connecteurs sont à prendre dans la bibliothèque LCSC/JLCPCB pour tout commander au même endroit. La soudure à la main reste possible (air chaud) : pas besoin de l'assemblage JLCPCB, plus cher.
 
 ## Brochage provisoire (à vérifier sur datasheet)
 
@@ -83,7 +96,7 @@ Signal / masse / alimentations / signal. Plan de masse continu sous le MCU, la f
 
 ## Points ouverts
 
-- Type de connecteur (JST-GH 6 broches ? JST-SH ?) et brochage définitif.
-- Courant de l'allumeur visé (pour dimensionner la future carte d'éjection et le fusible).
+- Brochage définitif du JST-GH éjection (ordre des 5 broches).
+- **Modèle d'allumeur électrique** (courant, tension, résistance, courant de test sûr) : détermine la future carte d'éjection. Ce sera le même allumeur pour chaque charge pyro.
 - Hauteur maximale de la pile de cartes dans la fusée (plus tard).
 - Fabricant et empilement exact des 4 couches (JLCPCB ou autre).
