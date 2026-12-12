@@ -335,8 +335,8 @@ E += [H1("6. Phase 4 — Carte capteurs"),
           "<b>Durée :</b> 3 à 6 semaines."),
       Spacer(1, 6),
       H1("7. Phase 5 — Carte d'éjection (pyro)"),
-      box("<b>Sécurité d'abord.</b> Une charge pyrotechnique est dangereuse. En France, les fusées expérimentales "
-          "relèvent de règles précises (Planète Sciences, clubs agréés) : <b>renseigne-toi auprès d'un club "
+      box("<b>Sécurité d'abord.</b> Une charge pyrotechnique est dangereuse. Les fusées expérimentales "
+          "relèvent de règles précises selon le pays (Argos en Suisse, Planète Sciences en France, clubs agréés) : <b>renseigne-toi auprès d'un club "
           "avant tout essai avec une vraie charge</b>. Sur le banc, utilise une LED ou une résistance de test, "
           "jamais une vraie charge connectée. Je ne remplace pas l'avis d'une personne qualifiée.", WARN),
       Spacer(1, 4),
@@ -409,7 +409,7 @@ E += [H1("8. Phase 6 — Intégration, mécanique et vol"),
               "Modèle exact du Micro TX BetaFPV (version, bande, tension d'alimentation, brochage).",
               "Alimentation du Micro TX au sol (batterie, boîtier secteur).",
               "Clé Wi-Fi USB pour le Pi 2, ou câble Ethernet.",
-              "Contacter un club ou Planète Sciences avant la phase 5.",
+              "Contacter un club (Argos en Suisse) avant la phase 5.",
               "Phase 1 : flasher les deux modules avec la même phrase d'association et vérifier la liaison."]),
       Spacer(1, 4),
       box("<b>Prochaine action concrète :</b> étape 1.1 (flasher le RP1 et le Micro TX), puis 1.2 (premier contact radio). "

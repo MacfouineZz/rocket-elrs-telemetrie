@@ -63,7 +63,7 @@ Matériel : Raspberry Pi 2 (+ Ethernet ou clé Wi-Fi USB), BetaFPV Micro TX 2.4 
 
 ## Sécurité
 
-Projet expérimental, fourni **sans aucune garantie**. La partie éjection pyrotechnique est dangereuse : renseigne-toi auprès d'un club agréé (en France, Planète Sciences) avant tout essai avec une vraie charge, et teste sur banc avec une LED ou une résistance. Respecte la réglementation de ton pays sur les fusées et sur les émissions radio.
+Projet expérimental, fourni **sans aucune garantie**. La partie éjection pyrotechnique est dangereuse : renseigne-toi auprès d'un club agréé (par exemple Argos en Suisse, Planète Sciences en France) avant tout essai avec une vraie charge, et teste sur banc avec une LED ou une résistance. Respecte la réglementation de ton pays sur les fusées et sur les émissions radio.
 
 ## Contribuer
 
