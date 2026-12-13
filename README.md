@@ -80,7 +80,7 @@ Commandes utiles : `sudo systemctl status telemetrie` (état), `sudo systemctl r
 
 ### Terminal web (exécuter des commandes sur le Pi depuis la page)
 
-La page intègre un terminal basique, sans mot de passe. Tape ta commande, Entrée ou « Envoyer ». Limite de 15 secondes par commande.
+La page est en deux colonnes : télémétrie à gauche, une vraie fenêtre de terminal à droite (barre de titre, invite `telemtrie@Telemtrie:~$`, scrollback). Tape ta commande, Entrée. Sans mot de passe. Limite de 15 secondes par commande.
 
 ### Lire la qualité du lien et la distance (`crsf_lien.py`)
 

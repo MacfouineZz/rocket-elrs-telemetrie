@@ -67,8 +67,11 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télémétrie ELRS</title>
 <style>
-body{font-family:-apple-system,sans-serif;background:#111;color:#eee;margin:0;padding:24px;}
-h1{font-size:1.3em;color:#7fd}
+*{box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#111;color:#eee;margin:0;padding:20px;}
+h1{font-size:1.2em;color:#7fd;margin:0 0 14px}
+.page{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.colonne{flex:1;min-width:320px}
 .carte{background:#1c1c1c;border-radius:12px;padding:20px;margin-bottom:14px;
        display:flex;justify-content:space-between;align-items:center}
 .val{font-size:2em;font-weight:bold}
@@ -77,26 +80,45 @@ h1{font-size:1.3em;color:#7fd}
 #statut{margin-top:10px;font-size:0.9em;color:#888}
 .perdu .val{color:#e55}
 .bon .val{color:#6e6}
+
+/* --- fenêtre de terminal --- */
+.terminal{background:#0c0c0c;border-radius:10px;overflow:hidden;
+          box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;height:520px}
+.barre{background:#2a2a2a;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.rond{width:11px;height:11px;border-radius:50%}
+.rouge{background:#ff5f56}.jaune{background:#ffbd2e}.vert{background:#27c93f}
+.titre-terminal{color:#999;font-size:0.8em;margin-left:8px;font-family:monospace}
+#sortie{flex:1;overflow-y:auto;padding:12px 14px;margin:0;white-space:pre-wrap;
+        font-family:"SF Mono",Menlo,Consolas,monospace;font-size:0.85em;color:#4f4;background:#0c0c0c}
+.ligne-prompt{display:flex;align-items:center;padding:0 14px 12px;font-family:monospace;font-size:0.85em}
+.prompt-signe{color:#6e6;margin-right:6px;white-space:nowrap}
+#cmd{flex:1;background:transparent;border:none;outline:none;color:#eee;font-family:inherit;font-size:1em}
 </style></head>
 <body>
 <h1>📡 Télémétrie ELRS — station sol</h1>
-<div class="carte" id="c-rssi"><span class="label">RSSI</span><span><span class="val" id="rssi">--</span><span class="unite">dBm</span></span></div>
-<div class="carte" id="c-lqm"><span class="label">LQ montant</span><span><span class="val" id="lqm">--</span><span class="unite">%</span></span></div>
-<div class="carte" id="c-snr"><span class="label">SNR</span><span><span class="val" id="snr">--</span><span class="unite">dB</span></span></div>
-<div class="carte" id="c-lqd"><span class="label">LQ descendant</span><span><span class="val" id="lqd">--</span><span class="unite">%</span></span></div>
-<div class="carte" id="c-dist"><span class="label">Distance estimée</span><span><span class="val" id="dist">--</span><span class="unite">m</span></span></div>
-<div id="statut">en attente...</div>
-
-<h1 style="margin-top:36px">💻 Terminal (Pi)</h1>
-<div class="carte" style="display:block">
-  <div style="display:flex;gap:8px">
-    <input id="cmd" type="text" placeholder="commande (ex: ls, systemctl status telemetrie)"
-           style="flex:1;padding:8px;background:#000;color:#6f6;border:1px solid #444;border-radius:6px;font-family:monospace"
-           onkeydown="if(event.key==='Enter')envoyer()">
-    <button onclick="envoyer()" style="padding:8px 16px;border-radius:6px;border:none;background:#2a7;color:#000;font-weight:bold">Envoyer</button>
+<div class="page">
+  <div class="colonne">
+    <div class="carte" id="c-rssi"><span class="label">RSSI</span><span><span class="val" id="rssi">--</span><span class="unite">dBm</span></span></div>
+    <div class="carte" id="c-lqm"><span class="label">LQ montant</span><span><span class="val" id="lqm">--</span><span class="unite">%</span></span></div>
+    <div class="carte" id="c-snr"><span class="label">SNR</span><span><span class="val" id="snr">--</span><span class="unite">dB</span></span></div>
+    <div class="carte" id="c-lqd"><span class="label">LQ descendant</span><span><span class="val" id="lqd">--</span><span class="unite">%</span></span></div>
+    <div class="carte" id="c-dist"><span class="label">Distance estimée</span><span><span class="val" id="dist">--</span><span class="unite">m</span></span></div>
+    <div id="statut">en attente...</div>
   </div>
-  <pre id="sortie" style="background:#000;color:#6f6;padding:12px;border-radius:6px;margin-top:10px;
-       max-height:300px;overflow:auto;white-space:pre-wrap;font-size:0.85em"></pre>
+  <div class="colonne">
+    <div class="terminal">
+      <div class="barre">
+        <span class="rond rouge"></span><span class="rond jaune"></span><span class="rond vert"></span>
+        <span class="titre-terminal">telemtrie@Telemtrie</span>
+      </div>
+      <pre id="sortie"></pre>
+      <div class="ligne-prompt">
+        <span class="prompt-signe">telemtrie@Telemtrie:~$</span>
+        <input id="cmd" type="text" autocomplete="off" autofocus
+               onkeydown="if(event.key==='Enter')envoyer()">
+      </div>
+    </div>
+  </div>
 </div>
 <script>
 async function maj(){
@@ -119,18 +141,22 @@ async function maj(){
 setInterval(maj, 500); maj();
 
 async function envoyer(){
-  const cmd = document.getElementById('cmd').value;
+  const champ = document.getElementById('cmd');
+  const cmd = champ.value;
   if(!cmd) return;
   const sortie = document.getElementById('sortie');
-  sortie.textContent += '\n$ ' + cmd + '\n';
-  document.getElementById('cmd').value = '';
+  sortie.textContent += 'telemtrie@Telemtrie:~$ ' + cmd + '\\n';
+  champ.value = '';
   try{
     const r = await fetch('/shell', {method:'POST', body: JSON.stringify({cmd})});
     const d = await r.json();
     sortie.textContent += (d.erreur ? '⚠️ ' + d.erreur : d.sortie);
-  }catch(e){ sortie.textContent += '⚠️ site injoignable'; }
+  }catch(e){ sortie.textContent += '⚠️ site injoignable\\n'; }
   sortie.scrollTop = sortie.scrollHeight;
-}</script>
+  champ.focus();
+}
+document.getElementById('cmd').focus();
+</script>
 </body></html>"""
 
 
@@ -169,9 +195,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             r = subprocess.run(cmd, shell=True, timeout=15, capture_output=True,
                                 text=True, cwd="/home/telemtrie")
-            reponse = {"sortie": (r.stdout + r.stderr) or "(aucune sortie)"}
+            reponse = {"sortie": (r.stdout + r.stderr) or "(aucune sortie)\n"}
         except subprocess.TimeoutExpired:
-            reponse = {"sortie": "(commande interrompue après 15 s)"}
+            reponse = {"sortie": "(commande interrompue après 15 s)\n"}
         body = json.dumps(reponse).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
