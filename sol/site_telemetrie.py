@@ -210,6 +210,13 @@ h2{font-size:1em;color:#7fd;margin:22px 0 10px}
 .ligne-prompt{display:flex;align-items:center;padding:0 14px 12px;font-family:monospace;font-size:0.85em}
 .prompt-signe{color:#6e6;margin-right:6px;white-space:nowrap}
 #cmd{flex:1;background:transparent;border:none;outline:none;color:#eee;font-family:inherit;font-size:1em}
+
+/* --- graphique historique --- */
+.graphe-carte{background:#1c1c1c;border-radius:12px;padding:16px;margin-top:14px}
+.graphe-carte h2{margin:0 0 10px;font-size:1em}
+.legende{display:flex;gap:16px;font-size:0.8em;color:#aaa;margin-top:8px}
+.legende span{display:flex;align-items:center;gap:5px}
+.puce{width:10px;height:10px;border-radius:50%;display:inline-block}
 </style></head>
 <body>
 <h1>📡 Télémétrie ELRS — station sol</h1>
@@ -247,6 +254,14 @@ h2{font-size:1em;color:#7fd;margin:22px 0 10px}
                onkeydown="if(event.key==='Enter')envoyer()">
       </div>
     </div>
+    <div class="graphe-carte">
+      <h2>📈 Historique du lien (60 s)</h2>
+      <canvas id="graphe" height="140"></canvas>
+      <div class="legende">
+        <span><i class="puce" style="background:#6e6"></i>RSSI (dBm)</span>
+        <span><i class="puce" style="background:#5af"></i>LQ montant (%)</span>
+      </div>
+    </div>
   </div>
 </div>
 <script>
@@ -265,9 +280,43 @@ async function maj(){
     document.getElementById('statut').textContent = vivant
       ? 'lien actif (maj il y a ' + age.toFixed(1) + ' s)'
       : (d.derniere_maj > 0 ? '⚠️ lien perdu depuis ' + age.toFixed(0) + ' s' : 'en attente du premier paquet...');
+    if (vivant) historique.push({t: Date.now(), rssi: d.rssi, lqm: d.lq_montant});
+    const seuil = Date.now() - 60000;
+    while (historique.length && historique[0].t < seuil) historique.shift();
+    dessinerGraphe();
   }catch(e){ document.getElementById('statut').textContent = 'site injoignable'; }
 }
 setInterval(maj, 500); maj();
+
+const historique = [];
+function dessinerGraphe(){
+  const cv = document.getElementById('graphe');
+  const ctx = cv.getContext('2d');
+  const w = cv.clientWidth || 300, h = cv.height;
+  cv.width = w;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++){
+    const y = (h / 4) * i;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+  if (historique.length < 2) return;
+  const maintenant = Date.now();
+  const x = t => w - ((maintenant - t) / 60000) * w;
+  const tracer = (champ, min, max, couleur) => {
+    ctx.strokeStyle = couleur; ctx.lineWidth = 2; ctx.beginPath();
+    let premier = true;
+    for (const p of historique){
+      if (p[champ] == null) continue;
+      const y = h - ((p[champ] - min) / (max - min)) * h;
+      if (premier){ ctx.moveTo(x(p.t), y); premier = false; } else { ctx.lineTo(x(p.t), y); }
+    }
+    ctx.stroke();
+  };
+  tracer('rssi', -130, -20, '#6e6');
+  tracer('lqm', 0, 100, '#5af');
+}
+window.addEventListener('resize', dessinerGraphe);
 
 async function chargerReglages(){
   const st = document.getElementById('reglages-statut');
