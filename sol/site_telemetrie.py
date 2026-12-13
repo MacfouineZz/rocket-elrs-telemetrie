@@ -150,10 +150,20 @@ def ecrire_parametre(num, valeur):
 
 
 def declencher_bind():
+    """Déclenche le bind : même mécanisme que l'écriture d'un paramètre (0x2D),
+    valeur 1 = « Start » pour un paramètre de type COMMAND (num 30 = Bind)."""
     id_req = f"bind-{time.time()}"
-    trame = etendue(0x32, bytes([30, 0x01]))  # Command, param #30 "Bind", sous-commande 1 = déclencher
-    _attendre_reponses(id_req, trame, lambda f: f[2] == 0x32, duree=0.5, tentatives=2)
-    return True
+    trame = bytes([0x2D, ADR_TX, ADR_RADIO, 30, 1])
+    trame = bytes([ADR_TX, len(trame) + 1]) + trame + bytes([crc8(trame)])
+    r = _attendre_reponses(id_req, trame, lambda f: f[2] == 0x2B and f[5] == 30, duree=0.7, tentatives=2)
+    if r:
+        payload = r[-1][5:-1]
+        reste = payload[4:]
+        i = reste.find(b"\x00")
+        statut = reste[i + 1]
+        info = reste[i + 3:reste.find(b"\x00", i + 3)].decode("ascii", "replace")
+        return {"ok": True, "statut": statut, "info": info}
+    return {"ok": True, "statut": None, "info": ""}
 
 
 PAGE = """<!DOCTYPE html>
@@ -285,8 +295,9 @@ async function bind(){
   const st = document.getElementById('reglages-statut');
   st.textContent = '🔗 bind en cours...';
   try{
-    await fetch('/elrs/bind', {method:'POST'});
-    st.textContent = '🔗 commande de bind envoyée — appuie aussi sur le bouton du RP1 maintenant';
+    const r = await fetch('/elrs/bind', {method:'POST'});
+    const d = await r.json();
+    st.textContent = '🔗 ' + (d.info || 'commande envoyée') + ' — appuie aussi sur le bouton du RP1 maintenant';
   }catch(e){ st.textContent = '⚠️ échec du bind'; }
 }
 chargerReglages();
@@ -362,8 +373,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": True})
 
         elif self.path == "/elrs/bind":
-            declencher_bind()
-            self._json({"ok": True})
+            self._json(declencher_bind())
 
         else:
             self.send_response(404)
