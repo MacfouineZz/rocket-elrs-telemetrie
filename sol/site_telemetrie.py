@@ -87,7 +87,10 @@ h1{font-size:1.2em;color:#7fd;margin:0 0 14px}
 .barre{background:#2a2a2a;padding:9px 12px;display:flex;align-items:center;gap:8px}
 .rond{width:11px;height:11px;border-radius:50%}
 .rouge{background:#ff5f56}.jaune{background:#ffbd2e}.vert{background:#27c93f}
-.titre-terminal{color:#999;font-size:0.8em;margin-left:8px;font-family:monospace}
+.titre-terminal{color:#999;font-size:0.8em;margin-left:8px;font-family:monospace;flex:1}
+.btn-effacer{background:#333;color:#ccc;border:none;border-radius:5px;padding:3px 10px;
+             font-size:0.75em;cursor:pointer;font-family:inherit}
+.btn-effacer:hover{background:#444}
 #sortie{flex:1;overflow-y:auto;padding:12px 14px;margin:0;white-space:pre-wrap;
         font-family:"SF Mono",Menlo,Consolas,monospace;font-size:0.85em;color:#4f4;background:#0c0c0c}
 .ligne-prompt{display:flex;align-items:center;padding:0 14px 12px;font-family:monospace;font-size:0.85em}
@@ -110,6 +113,7 @@ h1{font-size:1.2em;color:#7fd;margin:0 0 14px}
       <div class="barre">
         <span class="rond rouge"></span><span class="rond jaune"></span><span class="rond vert"></span>
         <span class="titre-terminal">telemtrie@Telemtrie</span>
+        <button class="btn-effacer" onclick="effacer()">Effacer</button>
       </div>
       <pre id="sortie"></pre>
       <div class="ligne-prompt">
@@ -156,6 +160,9 @@ async function envoyer(){
   champ.focus();
 }
 document.getElementById('cmd').focus();
+function effacer(){
+  document.getElementById('sortie').textContent = '';
+}
 </script>
 </body></html>"""
 
