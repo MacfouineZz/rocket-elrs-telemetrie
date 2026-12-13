@@ -80,7 +80,7 @@ Commandes utiles : `sudo systemctl status telemetrie` (état), `sudo systemctl r
 
 ### Terminal web (exécuter des commandes sur le Pi depuis la page)
 
-La page intègre un terminal protégé par mot de passe (`MDP_TERMINAL` dans `site_telemetrie.py`, change-le si tu veux). **⚠️ Sans ce mot de passe, n'importe qui sur ton WiFi pourrait exécuter des commandes sur le Pi** : garde-le secret, c'est la seule protection. Tape ta commande, Entrée ou « Envoyer » ; le mot de passe est mémorisé dans le navigateur après la première saisie. Limite de 15 secondes par commande.
+La page intègre un terminal basique, sans mot de passe. Tape ta commande, Entrée ou « Envoyer ». Limite de 15 secondes par commande.
 
 ### Lire la qualité du lien et la distance (`crsf_lien.py`)
 
