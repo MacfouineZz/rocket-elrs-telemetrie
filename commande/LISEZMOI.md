@@ -1,46 +1,40 @@
 # Commander KESTREL-FC — guide pour 3 cartes
 
+**Décision du 13.12 : scénario B choisi par l'auteur (PCB JLCPCB nu + assemblage maison + composants LCSC).**
+
 Fichiers prêts :
 - `kestrel-fc/kestrel-fc-v4/fabrication/kestrel-fc_gerbers.zip` : les Gerbers (fabrication du PCB)
-- `kestrel-fc/kestrel-fc-v4/fabrication/kestrel-fc-pos.csv` : positionnement des composants (assemblage)
-- `bom-3-cartes.csv` (ce dossier) : composants pour 3 cartes, MOQ inclus
+- `lcsc-3-cartes.csv` (ce dossier) : panier LCSC pour 3 cartes — **numéros C vérifiés via la correspondance JLC du 13.12** pour 24 lignes, 12 lignes « à chercher » avec critères
+- `jlc-bom.csv` / `jlc-cpl.csv` : au format JLCPCB si on repasse plus tard en assemblage usine
+- `bom-3-cartes.csv` : le détail par référence (MOQ inclus)
 
-## Scénario A — JLCPCB fabrique ET soude (recommandé pour le LQFP-64)
+## Étape 1 — JLCPCB (PCB seul + pochoir)
 
-1. Compte sur jlcpcb.com → **PCB Quote** → uploader `kestrel-fc_gerbers.zip`
-   - 4 couches, 1,6 mm, 5 cartes, ENIG si proposé, couleur au choix (le reste par défaut)
-2. Cocher **PCBA** (assemblage) → uploader le BOM (`bom-3-cartes.csv` en retirant les quantités MOQ — mettre la quantité réelle par carte, 1 par ligne) et le fichier de position `kestrel-fc-pos.csv`
-3. Vérifier ligne par ligne les correspondances proposées (boîtier, valeur) ; les pastilles de test TP et J1/J2 ne sont pas à assembler
-4. **Prix ESTIMÉ (non relevé)** : PCB ~5-8 € + frais fixes d'assemblage ~25 € + composants + ~3 €/carte + port ~20 € → **≈ 120-150 € pour 5 cartes prêtes** (elles fabriquent par 5 minimum)
+1. jlcpcb.com → **PCB Quote** → uploader `kestrel-fc_gerbers.zip`
+2. Options : **4 couches**, 1,6 mm, 5 cartes, finition ENIG (recommandé pour les fines pastilles du LQFP), couleur libre
+3. **Ajouter le pochoir (stencil)** dans la commande (~5-9 €) : quasi indispensable pour étaler la pâte à souder sur les 0603/LQFP à l'air chaud
+4. Prix estimé : **~8-15 € + port** (avec pochoir)
 
-## Scénario B — JLCPCB fabrique, tu soudes (le moins cher, plus formateur)
+## Étape 2 — LCSC (composants)
 
-1. PCB seul chez JLCPCB : ~5-8 € les 5 + port
-2. Composants chez LCSC (lcsc.com → outil BOM ou recherche une à une avec `bom-3-cartes.csv`)
-   - Prix ESTIMÉ : **≈ 55-70 €** de composants pour 3 cartes (MOQ inclus, reste des réserves)
-3. Il faut une station air chaud pour le LQFP-64 et les SOT
+1. Compte sur lcsc.com → outil BOM ou recherche avec `lcsc-3-cartes.csv`
+2. Pour les lignes « à chercher » : suivre les critères de la colonne Remarque (CL=12pF du quartz, ±1 % pour la 49,9 Ω, fiche ST pour l'USBLC6, Isat ≥ 1,5 A pour L1)
+3. Prix estimé : **~55-70 €** de composants pour 3 cartes avec réserves
+4. Astuce : commander les JST-GH et l'USB-C au même endroit ; vérifier chaque MOQ
 
-## Composants à choisir soi-même (pas de référence exacte dans la BOM)
+## Soudure (rappel)
 
-| Pièce | Chercher | Critère |
-|---|---|---|
-| Y1 quartz | « 8MHz 3225 4pin 12pF ±20ppm » | CL = 12 pF (sinon recalculer C24/C25 : C = 2×(CL−4) pF) |
-| LED1/LED2 | « LED 0805 verte/bleue » | n'importe laquelle 20 mA |
-| F1 | « fuse PTC 1206 1A » | tenue ~1 A |
-| L1 | « NR4018T100M » | Taiyo-Yuden, Isat 1,5 A |
-| D2/D3 | « SS14 SMA » | Schottky 1 A |
-
-Références principales (MPN à donner à JLC/LCSC) : STM32F405RGT6, W25Q128JV (attention : plusieurs variantes —SIQ/-SIM, prendre SOIC-8 208 mil), TPS54202DDCR, TLV75533PDBVR, USBLC6-2SC6, AO3401A, SMAJ9.0A, GCT USB4105-GF-A (vérifier le stock), JST BM04B/BM05B/BM12B-GHS-TBT.
-
-## Pièges connus
-
-- Vérifier chaque MOQ et multiple sur LCSC (résistances 100, condensateurs 20+, semi-conducteurs 10, connecteurs 5)
-- W25Q128 : une offre LCSC a un MOQ de 54 000 (reel industriel) — prendre une autre fiche
-- USBLC6 : des clones existent (HXY…) — préférer ST
-- USB4105-GF-A : souvent en rupture — le remplaçant -GF-B a un blindage différent (vérifier l'empreinte)
+LQFP-64 0,5 mm et USB-C top-mount : pâte à souder + pochoir + air chaud + beaucoup de flux. Les pastilles de test TP ne portent rien.
 
 ## Hors BOM (à prévoir séparément)
 
 Fiches JST-GH femelles avec fils (4, 4, 5, 12 broches), batterie LiPo 2S + chargeur externe (la carte NE charge pas), 4 vis M2 + entretoises nylon, allumeur + charge pyro (via club Argos), tube de 45 mm intérieur minimum (carte 33×33 → diagonale 42 mm).
 
-**Tous les prix de ce dossier sont des ESTIMATIONS** — les prix réels s'affichent dans les paniers JLCPCB/LCSC au moment de la commande.
+**Tous les prix de ce dossier sont des ESTIMATIONS** — les prix réels s'affichent dans les paniers au moment de la commande.
+
+---
+
+## Notes obsolètes (scénario A, abandonné le 13.12)
+
+- Scénario A : JLCPCB fabrique et soude, ≈ 120-150 € les 5 cartes. Erreurs vues dans la correspondance BOM du 13.12 : LED verte matchée en rouge, SW2 en bouton traversant, USBLC6 en clone unidirectionnel, 10 lignes sans correspondance. `jlc-bom.csv`/`jlc-cpl.csv` restent utilisables si besoin.
+
