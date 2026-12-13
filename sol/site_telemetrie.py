@@ -214,6 +214,7 @@ h2{font-size:1em;color:#7fd;margin:22px 0 10px}
 /* --- graphique historique --- */
 .graphe-carte{background:#1c1c1c;border-radius:12px;padding:16px;margin-top:14px}
 .graphe-carte h2{margin:0 0 10px;font-size:1em}
+.graphe-carte canvas{width:100%;display:block}
 .legende{display:flex;gap:16px;font-size:0.8em;color:#aaa;margin-top:8px}
 .legende span{display:flex;align-items:center;gap:5px}
 .puce{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -256,7 +257,7 @@ h2{font-size:1em;color:#7fd;margin:22px 0 10px}
     </div>
     <div class="graphe-carte">
       <h2>📈 Historique du lien (60 s)</h2>
-      <canvas id="graphe" height="140"></canvas>
+      <canvas id="graphe" height="340"></canvas>
       <div class="legende">
         <span><i class="puce" style="background:#6e6"></i>RSSI (dBm)</span>
         <span><i class="puce" style="background:#5af"></i>LQ montant (%)</span>
