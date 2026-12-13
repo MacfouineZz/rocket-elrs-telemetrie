@@ -25,7 +25,7 @@ Capteurs ─> carte cerveau ─UART CRSF─> RP1 ~~2,4 GHz~~> Micro TX ─CRSF�
   - [x] RP1 et Micro TX flashés (même version ELRS 3.x, même phrase d'association)
   - [x] Câblage Pi ↔ module, lien établi, trames reçues
   - [x] Valeurs de qualité du lien vérifiées (`sol/crsf_lien.py`)
-  - [ ] Boîtier 3D
+  - [x] Boîtier 3D
   - [ ] Source de données côté fusée (ESP32 ou adaptateur USB-série 3,3 V), vol simulé
   - [ ] Journal CSV, tests de portée
 - [ ] Phase 2 : firmware de vol sur carte de développement
@@ -45,7 +45,7 @@ Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prend
 | `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
 | `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `carte-cerveau.md` (fiche de conception de la carte), `journal.md`, `generer_plan.py` (génère le PDF) |
 | `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
-| `carte/kestrel-fc/` | Carte cerveau : schéma et PCB KiCad (`kestrel-fc.kicad_sch`, `.kicad_pcb`), PDF, BOM, Gerbers (`fabrication/`), scripts générateurs |
+| `kestrel-fc/` | Carte cerveau : schéma et PCB KiCad (`kestrel-fc.kicad_sch`, `.kicad_pcb`), PDF, BOM, Gerbers (`fabrication/`), scripts générateurs ; `kestrel-fc-v1`…`-v3` = sauvegardes figées des états précédents |
 | `vol/`, `tests/` | À venir : firmware, tests |
 
 ## Démarrer (phase 1)

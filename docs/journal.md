@@ -9,8 +9,15 @@
 - Valeurs de qualité du lien (`crsf_lien.py`) vérifiées : cohérentes.
 - Pièges SSH (clé d'hôte, utilisateur, clavier AZERTY) : voir `installation-pi.md`.
 
+## 13.12.2026
+- Boîtier 3D de la station sol imprimé (case cochée).
+- `crsf_lien.py` : RSSI converti en dBm réels (ELRS émet 234 = -22 dBm) + estimation de distance (100 mW, 2,4 GHz, vue directe).
+- Re-vérification KESTREL-FC sur Mac (KiCad 10.0.7) : ERC 0 ; DRC 0 erreur, 0 non-connecté (81 avertissements sérigraphie connus) ; netlist = intentions (81 nets, 0 écart) ; 273 pastilles PCB comparées aux broches du schéma : 0 écart ; boîtiers et valeurs conformes à la fiche (LQFP-64, SOIC-8 5,3 mm, buck 5,18 V, diviseur 8,4 V→2,7 V, CC 5,1 kΩ, pull-ups, éjection 330 Ω + 10 kΩ).
+- Quartz figé (8 MHz CL 12 pF, ±20 ppm → C24/C25 = 16 pF), L1 = NR4018T100M, **contour à coins arrondis R1,5 mm** (concentrique aux trous M2, look FC de drone). Chaîne complète relancée sur le Mac (python pcbnew de l'app KiCad + kicad-cli) : ERC 0, DRC 0 erreur (81 avertissements sérigraphie inchangés), netlist avant/après identique (81 nets), Gerbers/PDF/SVG régénérés. La chaîne est désormais portable (chemins Mac ajoutés aux générateurs) et inclut `verif_pads.py` (contrôle pastille par pastille schéma = PCB).
+- **Dossier du projet déplacé** : `projet-fusee/telemetrie-elrs` → `projet/fusée/Telemetrie ELRS/` (réorganisation de l'auteur ; la carte vit dans `kestrel-fc/`, les états figés dans `kestrel-fc-v1`…`-vN`, ignorés par git). Le dépôt local ayant été supprimé avant un push, le travail du 13.12 a été reconstruit : clone GitHub + rejoue de la chaîne + `crsf_lien.py` récupéré du Pi. **Leçon : pousser sur GitHub plus souvent.**
+
 ## À faire ensuite
-1. Vérifier le décodage de `crsf_lien.py` (RSSI, LQ, SNR) et tester en éloignant le RP1.
-2. Boîtier 3D : mesurer le module (dimensions, position des ports, ventilateur), choisir une ou deux boîtes.
-3. Source de télémétrie côté fusée (ESP32 ou adaptateur USB-série) avec altitude simulée.
-4. Journal CSV sur le Pi, puis tests de portée à 100 m / 500 m / 1 km.
+1. Tester le lien en éloignant le RP1 (RSSI corrigé le 13.12 ; à recouper : le champ d[8] lu comme « LQ descendant » pourrait être la puissance d'émission).
+2. Source de télémétrie côté fusée (ESP32 ou adaptateur USB-série) avec altitude simulée.
+3. Journal CSV sur le Pi, puis tests de portée à 100 m / 500 m / 1 km.
+4. **Pousser le dépôt local sur GitHub** (il est en avance de plusieurs commits).

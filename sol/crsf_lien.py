@@ -33,5 +33,7 @@ while True:
         f, buf = buf[:n + 2], buf[n + 2:]
         if f[0] != 0xEE and crc8(f[2:-1]) == f[-1] and f[2] == 0x14:
             d = f[3:-1]
-            print(f"\rRSSI -{d[0]} dBm  LQ montant {d[2]}%  SNR {s8(d[3])} dB  LQ descendant {d[8]}%  ", end="", flush=True)
+            rssi = s8(d[0])  # dBm (ELRS l'envoie en non signé : 234 = -22 dBm)
+            dist = 10 ** ((20 - rssi - 40.05) / 20)  # 100 mW, 2,4 GHz, vue directe : approximatif
+            print(f"\rRSSI {rssi} dBm  LQ montant {d[2]}%  SNR {s8(d[3])} dB  LQ descendant {d[8]}%  dist≈{dist:.1f} m  ", end="", flush=True)
     time.sleep(0.001)

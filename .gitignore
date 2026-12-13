@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+# Sauvegardes figées de la carte (kestrel-fc-vN) : hors git, l'historique est déjà dans les commits
+kestrel-fc/kestrel-fc-v*/

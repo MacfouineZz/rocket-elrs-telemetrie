@@ -4,11 +4,11 @@ Statut : **brouillon avant schéma.** Rien n'est dessiné ni commandé. Légende
 
 ## 0. Schéma
 
-`carte/kestrel-fc/` : `kestrel-fc.kicad_sch` (**une feuille A3**, zones bleues avec titres : ALIMENTATION, USB-C, MEMOIRE, STATUS LED, PUCE, CONNECTEURS, EJECTION, PROGRAMMATION), `kestrel-fc.pdf`, `bom.csv`. Généré par `gen_sch.py` (symboles réels des bibliothèques KiCad, connexions par étiquettes globales). Contrôles : ERC KiCad à 0 violation ; `verif_netlist.py` compare la netlist exportée aux intentions (0 écart) ; le brochage du MCU du schéma est identique à la table du §3. 92 symboles, 81 nets. Valeurs des composants affichées sous la forme « boîtier valeur » (0603 100nF). Les 13 broches inutilisées du MCU portent une croix « non connecté ».
+`kestrel-fc/` : `kestrel-fc.kicad_sch` (**une feuille A3**, zones bleues avec titres : ALIMENTATION, USB-C, MEMOIRE, STATUS LED, PUCE, CONNECTEURS, EJECTION, PROGRAMMATION), `kestrel-fc.pdf`, `bom.csv`. Généré par `gen_sch.py` (symboles réels des bibliothèques KiCad, connexions par étiquettes globales). Contrôles : ERC KiCad à 0 violation ; `verif_netlist.py` compare la netlist exportée aux intentions (0 écart) ; `verif_pads.py` compare les pastilles du PCB aux broches du schéma (0 écart) ; le brochage du MCU du schéma est identique à la table du §3. 92 symboles, 81 nets. Valeurs des composants affichées sous la forme « boîtier valeur » (0603 100nF). Les 13 broches inutilisées du MCU portent une croix « non connecté ».
 
 ## 0 bis. PCB
 
-`carte/kestrel-fc/kestrel-fc.kicad_pcb` : **33 × 33 mm, 4 couches** (F.Cu signal + masse, In1.Cu plan de masse, In2.Cu signal, B.Cu signal + masse), 88 empreintes, 819 pistes, 136 vias, 4 trous M2 à 30 × 30 mm. Généré par `gen_pcb.py` depuis la netlist du schéma, routé par Freerouting (`routage/`), fabrication dans `fabrication/` (Gerbers + perçage zippés, aperçus SVG). Chaîne complète : `./chaine_pcb.sh`.
+`kestrel-fc/kestrel-fc.kicad_pcb` : **33 × 33 mm, 4 couches** (F.Cu signal + masse, In1.Cu plan de masse, In2.Cu signal, B.Cu signal + masse), **contour à coins arrondis (R1,5 mm, concentrique aux trous M2 — style carte FC de drone)**, 88 empreintes, 819 pistes, 136 vias, 4 trous M2 à 30 × 30 mm. Généré par `gen_pcb.py` depuis la netlist du schéma, routé par Freerouting (`routage/`), fabrication dans `fabrication/` (Gerbers + perçage zippés, aperçus SVG). Chaîne complète : `./chaine_pcb.sh`.
 
 - **DRC KiCad : 0 erreur, 0 pastille non reliée**, 81 avertissements de sérigraphie (textes qui se touchent ou passent sur le cuivre, cosmétiques). Je n'ai pas relu les Gerbers dans une visionneuse.
 - **Règles** : piste 0,15 mm et isolation 0,127 mm, via 0,45/0,2 mm ; rails d'alimentation (VBAT, +5V, +3V3, VBUS, buck) en 0,25 mm. **À confirmer sur la page des capacités JLCPCB 4 couches avant de commander** (je n'ai pas relu leur page ; ce sont les valeurs standard que je connais).
@@ -91,7 +91,7 @@ Batterie 2S ─ PTC ─ TVS ─ MOSFET P (inversion) ─ buck 5 V ─ Schottky �
 | TVS | **SMAJ9.0A** : tenue 9 V, claquage 10 à 11,1 V, écrêtage 15,4 V (batterie 8,4 V max : OK) | **[V]** |
 | Fusible | PTC ≈ 1 A de tenue (carte seule ≈ 0,5 A) | [C] |
 | OU USB / batterie | 2 Schottky (SS14 ou équivalent en SOD-123FL) | [C] |
-| Inductance du buck | **10 µH**, courant de saturation ≥ 2 A (TI : 15 µH pour 28 V ; avec 8,4 V maximum, L min = 5,18 × (8,4 − 5,18) / (8,4 × 0,3 × 2 × 500 kHz) ≈ 6,6 µH). Condensateurs TI : entrée 10 µF + 0,1 µF, BOOT 0,1 µF, sortie 2 × 22 µF | **[V]** TI §7.2 + calcul ; référence du composant à choisir |
+| Inductance du buck | **10 µH**, référence choisie : **Taiyo-Yuden NR4018T100M** (4×4 mm, Isat 1,5 A ≥ 2 × courant de crête calculé ≈ 0,7 A ; TI : 15 µH pour 28 V ; avec 8,4 V maximum, L min = 5,18 × (8,4 − 5,18) / (8,4 × 0,3 × 2 × 500 kHz) ≈ 6,6 µH). Condensateurs TI : entrée 10 µF + 0,1 µF, BOOT 0,1 µF, sortie 2 × 22 µF | **[V]** TI §7.2 + calcul ; disponibilité NR4018T100M à confirmer au moment de la commande |
 
 Bilan de courant (estimation à mesurer) : MCU ≈ 100 mA, flash et LED ≈ 30 mA, RP1 ≈ 100-200 mA sur le 5 V, capteurs ≈ 50 mA, soit ≈ 0,3 à 0,5 A. Le LDO dissipe (4,7 − 3,3) V × courant 3,3 V : ≈ 0,2 W à 150 mA. **Le schéma utilise le TLV75533PDBV (SOT-23-5 sans pastille thermique)** : le 60,3 °C/W de TI est celui de la version DYD ; la résistance thermique du DBV n'a pas été lue. Du cuivre dessous, et si l'échauffement est trop élevé : version DYD (empreinte à créer) ou deuxième buck.
 
@@ -136,6 +136,6 @@ SWD est un port de programmation et de débogage à 2 fils. Il sert de **secours
 ## 10. Points ouverts
 
 1. Fixations M2 à 30 × 30 : vérifier la règle trou-bord de JLCPCB ; repli en M3 20 × 20.
-2. Valeur des condensateurs du quartz (dépend du quartz choisi, formule dans la datasheet).
+2. ~~Valeur des condensateurs du quartz~~ **Réglé le 13.12** : quartz choisi CL = 12 pF, ±20 ppm → C24/C25 = **16 pF** (CL = C²/2C + parasité ≈ 8 + 4 pF). Si le quartz acheté a un autre CL : C = 2 × (CL − 4) pF.
 3. Version exacte du LDO et du connecteur USB-C (disponibilité LCSC).
 4. Consommation du RP1 (la plage 4,5-5,5 V est confirmée).
