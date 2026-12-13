@@ -1,0 +1,14 @@
+[Unit]
+Description=Telemetrie ELRS - site web (RSSI/LQ/SNR/distance)
+After=network.target
+
+[Service]
+Type=simple
+User=telemtrie
+WorkingDirectory=/home/telemtrie
+ExecStart=/usr/bin/python3 /home/telemtrie/site_telemetrie.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

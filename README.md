@@ -67,6 +67,17 @@ ssh telemtrie@192.168.1.152 "nohup python3 site_telemetrie.py > /tmp/site.log 2>
 
 Puis ouvrir **`http://192.168.1.152:8080`** depuis n'importe quel appareil sur le même réseau (téléphone, PC, tablette). La page affiche RSSI/LQ/SNR/distance et se rafraîchit toute seule 2×/seconde ; elle passe en rouge si le lien est perdu depuis plus de 3 secondes. Un seul script à la fois sur le port série (`crsf_lien.py` ou `site_telemetrie.py`, jamais les deux).
 
+### Démarrage automatique (le Pi lance tout seul le site à la mise sous tension)
+
+Service `systemd` installé (`sol/telemetrie.service`) : dès que le Pi est branché, `site_telemetrie.py` démarre tout seul, sans rien taper, et redémarre automatiquement s'il plante. Installé le 13.12, testé par un redémarrage complet du Pi : le site était de retour en ~40 secondes sans aucune intervention.
+
+```bash
+scp sol/telemetrie.service telemtrie@192.168.1.152:/tmp/
+ssh telemtrie@192.168.1.152 "sudo cp /tmp/telemetrie.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now telemetrie.service"
+```
+
+Commandes utiles : `sudo systemctl status telemetrie` (état), `sudo systemctl restart telemetrie` (relancer après une modif du script), `sudo systemctl disable telemetrie` (désactiver le démarrage auto).
+
 ### Lire la qualité du lien et la distance (`crsf_lien.py`)
 
 Sur le Pi (ou depuis le Mac, sans mot de passe — clé SSH installée) :
