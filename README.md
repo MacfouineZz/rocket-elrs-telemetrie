@@ -78,6 +78,12 @@ ssh telemtrie@192.168.1.152 "sudo cp /tmp/telemetrie.service /etc/systemd/system
 
 Commandes utiles : `sudo systemctl status telemetrie` (état), `sudo systemctl restart telemetrie` (relancer après une modif du script), `sudo systemctl disable telemetrie` (désactiver le démarrage auto).
 
+### Réglages ELRS (puissance, cadence, télémétrie) depuis la page
+
+La colonne gauche a maintenant 3 menus déroulants (**Packet Rate**, **Telem Ratio**, **Max Power**) qui lisent et écrivent directement les réglages du module, par le protocole CRSF « paramètres étendus » — exactement ce que fait le script Lua d'une vraie radio EdgeTX. Un changement s'applique tout de suite au module (pas besoin de lien RF actif), mais **changer Packet Rate ou Telem Ratio casse le lien tant que tu n'as pas re-bindé** : utilise le bouton **🔗 BIND** du site en même temps que le bouton physique du RP1.
+
+⚠️ La puissance max légale en Suisse sur 2,4 GHz est **100 mW** — ne monte pas plus haut sans vérifier la réglementation.
+
 ### Terminal web (exécuter des commandes sur le Pi depuis la page)
 
 La page est en deux colonnes : télémétrie à gauche, une vraie fenêtre de terminal à droite (barre de titre, invite `telemtrie@Telemtrie:~$`, scrollback). Tape ta commande, Entrée. Sans mot de passe. Limite de 15 secondes par commande.
