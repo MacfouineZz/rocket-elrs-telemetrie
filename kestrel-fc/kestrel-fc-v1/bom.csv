@@ -1,0 +1,93 @@
+ref;valeur;empreinte;description
+C1;0805 22uF 16V;Capacitor_SMD:C_0805_2012Metric;
+C2;0603 100nF;Capacitor_SMD:C_0603_1608Metric;
+C3;0603 100nF;Capacitor_SMD:C_0603_1608Metric;
+C4;0603 100nF;Capacitor_SMD:C_0603_1608Metric;
+C5;0805 22uF 10V;Capacitor_SMD:C_0805_2012Metric;
+C6;0603 75pF;Capacitor_SMD:C_0603_1608Metric;Condensateur d'avance de phase (TI fig. 7-1)
+C7;0805 22uF 10V;Capacitor_SMD:C_0805_2012Metric;
+C8;0805 10uF 10V;Capacitor_SMD:C_0805_2012Metric;
+C9;0603 1uF;Capacitor_SMD:C_0603_1608Metric;
+C10;0603 1uF;Capacitor_SMD:C_0603_1608Metric;
+C11;0805 10uF 10V;Capacitor_SMD:C_0805_2012Metric;
+C12;0603 100nF;Capacitor_SMD:C_0603_1608Metric;
+C13;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C14;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C15;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C16;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C17;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C18;0603 100nF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C19;0805 10uF 10V;Capacitor_SMD:C_0805_2012Metric;Découplage selon ST AN4488
+C20;0603 1uF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C21;0603 2.2uF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C22;0603 2.2uF;Capacitor_SMD:C_0603_1608Metric;Découplage selon ST AN4488
+C23;0603 100nF;Capacitor_SMD:C_0603_1608Metric;
+C24;0603 10pF;Capacitor_SMD:C_0603_1608Metric;À recalculer selon la charge du quartz
+C25;0603 10pF;Capacitor_SMD:C_0603_1608Metric;À recalculer selon la charge du quartz
+D1;SMAJ9.0A;Diode_SMD:D_SMA;TVS unidirectionnelle 9 V (SMAJ9.0A)
+D2;SS14;Diode_SMD:D_SMA;OU : USB vers 5V
+D3;SS14;Diode_SMD:D_SMA;OU : buck vers 5V
+F1;1206 PTC 1A;Fuse:Fuse_1206_3216Metric;Fusible réarmable ~1 A
+FLG1;PWR_FLAG;;Drapeau d'alimentation (ERC)
+FLG2;PWR_FLAG;;Drapeau d'alimentation (ERC)
+FLG3;PWR_FLAG;;Drapeau d'alimentation (ERC)
+FLG4;PWR_FLAG;;Drapeau d'alimentation (ERC)
+J1;BAT+;Connector_Wire:SolderWirePad_1x01_SMD_2x4mm;Pastille fil batterie 2S, +
+J2;BAT-;Connector_Wire:SolderWirePad_1x01_SMD_2x4mm;Pastille fil batterie 2S, -
+J3;USB-C 16P;Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal;Prise USB-C (candidat à vérifier au stock)
+J4;RP1 (UART1);Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical;Câble croisé : TX MCU vers RX du RP1
+J5;GPS (UART2);Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical;Câble croisé : TX MCU vers RX du GPS
+J6;CAPTEURS;Connector_JST:JST_GH_BM12B-GHS-TBT_1x12-1MP_P1.25mm_Vertical;Liaison vers la carte capteurs
+J7;EJECTION;Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical;Signaux vers la carte d'éjection : GND, FIRE, ARM, CONT, réserve
+L1;10uH 4x4 Isat>=2A;Inductor_SMD:L_Taiyo-Yuden_NR-40xx;Inductance du buck
+LED1;0805 verte;LED_SMD:LED_0805_2012Metric;LED alimentation 3,3 V
+LED2;0805 bleue;LED_SMD:LED_0805_2012Metric;LED programmable (PA8)
+Q1;AO3401A;Package_TO_SOT_SMD:SOT-23;MOSFET P : protection inversion de polarité
+R1;0603 100k;Resistor_SMD:R_0603_1608Metric;
+R2;0603 100k;Resistor_SMD:R_0603_1608Metric;Pont de mesure batterie (8,4 V -> 2,7 V)
+R3;0603 47k;Resistor_SMD:R_0603_1608Metric;
+R4;0603 49.9;Resistor_SMD:R_0603_1608Metric;Résistance de test de boucle (TI fig. 7-1)
+R5;0603 100k;Resistor_SMD:R_0603_1608Metric;
+R6;0603 13k;Resistor_SMD:R_0603_1608Metric;100k + 13k : Vout = 0,596 x (1 + 100/13) = 5,18 V
+R7;0603 5.1k;Resistor_SMD:R_0603_1608Metric;
+R8;0603 5.1k;Resistor_SMD:R_0603_1608Metric;
+R9;0603 10k;Resistor_SMD:R_0603_1608Metric;Tire /WP et /HOLD à 3,3 V
+R10;0603 680;Resistor_SMD:R_0603_1608Metric;
+R11;0603 680;Resistor_SMD:R_0603_1608Metric;
+R12;0603 10k;Resistor_SMD:R_0603_1608Metric;
+R13;0603 10k;Resistor_SMD:R_0603_1608Metric;PB2 = BOOT1 doit rester à 0 pour le DFU USB
+R14;0603 4.7k;Resistor_SMD:R_0603_1608Metric;
+R15;0603 4.7k;Resistor_SMD:R_0603_1608Metric;
+R16;0603 330;Resistor_SMD:R_0603_1608Metric;
+R17;0603 10k;Resistor_SMD:R_0603_1608Metric;Maintient FIRE à 0 si le MCU redémarre ou si le connecteur est débranché
+R18;0603 10k;Resistor_SMD:R_0603_1608Metric;
+R19;0603 1k;Resistor_SMD:R_0603_1608Metric;
+R20;0603 1k;Resistor_SMD:R_0603_1608Metric;
+R21;0603 1k;Resistor_SMD:R_0603_1608Metric;
+SW1;BOOT;Button_Switch_SMD:SW_SPST_PTS810;Bouton BOOT (maintenir au reset pour le DFU)
+SW2;RESET;Button_Switch_SMD:SW_SPST_PTS810;Bouton RESET
+TP1;UART3_TX;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP2;UART3_RX;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP3;UART4_TX;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP4;UART4_RX;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP5;IO1;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP6;IO2;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP7;IO3;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP8;IO4;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP9;IO5;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP10;+5V;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP11;VBAT;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP12;VBAT_SENSE;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP13;EJEC_CONT;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP14;GND;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP15;+3V3;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP16;SWDIO;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP17;SWCLK;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP18;NRST;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+TP19;GND;TestPoint:TestPoint_Pad_D1.5mm;Pastille de test
+U1;TPS54202;Package_TO_SOT_SMD:SOT-23-6;Buck 5 V 2 A (EN flottant = activé)
+U2;TLV75533;Package_TO_SOT_SMD:SOT-23-5;LDO 3,3 V 500 mA
+U3;USBLC6-2SC6;Package_TO_SOT_SMD:SOT-23-6;ESD USB
+U4;W25Q128JVS;Package_SO:SOIC-8_5.3x5.3mm_P1.27mm;Flash SPI 128 Mbit
+U5;STM32F405RGT6;Package_QFP:LQFP-64_10x10mm_P0.5mm;Microcontrôleur
+Y1;8MHz 3225;Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm;Quartz 8 MHz (charge à confirmer)

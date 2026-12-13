@@ -1,0 +1,47 @@
+2026-12-12 22:43:28.005 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-12 22:43:28.014 INFO   Hardware: 4 CPU cores, 3059 MB RAM
+2026-12-12 22:43:28.022 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2026-12-12 22:43:28.313 INFO   [D6ED5E\716C8A] Loading board file 'kestrel-fc.dsn'...
+2026-12-12 22:43:28.581 INFO   Layer 'In1.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-12 22:43:28.836 INFO   4 multi-pin net-tie cluster(s) identified and indexed.
+2026-12-12 22:43:28.836 INFO   Auto-detected differential pair: USB (USB_DP, USB_DM)
+2026-12-12 22:43:28.915 INFO   [D6ED5E\716C8A] Job 'D6ED5E\716C8A' started at 2026-12-12T21:43:28.915179581Z.
+2026-12-12 22:43:29.186 INFO   [D6ED5E\716C8A] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=3.
+2026-12-12 22:43:29.341 INFO   [D6ED5E\716C8A] Fanout stage started on board 'ef88930a58cfad3416aca99a69edc87e' with 255 of 280 SMD pins needing fanout (0 already connected, 25 netless, 0 ignored).
+2026-12-12 22:43:29.343 INFO   BGA detector: evaluated 88 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-12 22:43:29.343 INFO   [D6ED5E\716C8A] BGA detector: evaluated 88 SMD component(s); none met the BGA area-array threshold (minPins=9).
+2026-12-12 22:43:45.516 INFO   [D6ED5E\716C8A] Fanout pass #1 on board '0922c8a3936a80651a544fa9fddf3517' completed in 16.12 seconds with 240 SMD pins fanouted, 3 not routed, 0 insert errors, +86 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-12 22:43:56.427 INFO   [D6ED5E\716C8A] Fanout pass #2 on board '5f88f23d1e7e458fb4ad939ae251f05b' completed in 10.86 seconds with 87 SMD pins fanouted, 1 not routed, 0 insert errors, +18 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-12 22:44:01.220 INFO   [D6ED5E\716C8A] Fanout pass #3 on board '400304865f94b56e4d33318d610ea52c' completed in 4.75 seconds with 50 SMD pins fanouted, 7 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-12 22:44:07.715 INFO   [D6ED5E\716C8A] Fanout pass #4 on board '98b09121f2addf5b0e268544a8db7b3a' completed in 6.45 seconds with 50 SMD pins fanouted, 4 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-12 22:44:14.009 INFO   [D6ED5E\716C8A] Fanout pass #5 on board '96e49eec23dced30fc67d7aa9c095f4f' completed in 6.25 seconds with 38 SMD pins fanouted, 4 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-12 22:44:17.244 INFO   [D6ED5E\716C8A] Fanout pass #6 on board '306037e2abc94c552c073cf7cce19c82' completed in 3.19 seconds with 34 SMD pins fanouted, 1 not routed, 0 insert errors, +6 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-12 22:44:20.844 INFO   [D6ED5E\716C8A] Fanout pass #7 on board '638bee2ca9bdecfc7d91133f9b272887' completed in 3.48 seconds with 28 SMD pins fanouted, 7 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=700).
+2026-12-12 22:44:24.728 INFO   [D6ED5E\716C8A] Fanout pass #8 on board 'd33f2a0d91e45e482b6263dc72cc163f' completed in 3.82 seconds with 20 SMD pins fanouted, 3 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=800).
+2026-12-12 22:44:27.147 INFO   [D6ED5E\716C8A] Fanout pass #9 on board '09caf2ce911e238ba1988fff529a45ca' completed in 2.36 seconds with 17 SMD pins fanouted, 1 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=900).
+2026-12-12 22:44:29.692 INFO   [D6ED5E\716C8A] Fanout pass #10 on board 'd45d3f9b14b239ef20a1a9ffb3c8d140' completed in 2.47 seconds with 17 SMD pins fanouted, 1 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=1000).
+2026-12-12 22:44:33.770 INFO   [D6ED5E\716C8A] Fanout pass #11 on board '332afda533bd4dc74062f5c5ad9bed91' completed in 4.01 seconds with 12 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1100).
+2026-12-12 22:44:35.594 INFO   [D6ED5E\716C8A] Fanout pass #12 on board 'be0ff183f1b2cd3f778a3f1279e04c95' completed in 1.78 seconds with 13 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1200).
+2026-12-12 22:44:37.411 INFO   [D6ED5E\716C8A] Fanout pass #13 on board '4722a4b9bdb02426849bc4929d0ce76b' completed in 1.76 seconds with 13 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1300).
+2026-12-12 22:44:39.167 INFO   [D6ED5E\716C8A] Fanout pass #14 on board '990cc0d6ffd0ea607a148d791f04490d' completed in 1.71 seconds with 12 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1400).
+2026-12-12 22:44:40.757 INFO   [D6ED5E\716C8A] Fanout pass #15 on board 'eb31003654a9a147f3ea962f6c0cea7c' completed in 1.54 seconds with 12 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1500).
+2026-12-12 22:44:42.350 INFO   [D6ED5E\716C8A] Fanout pass #16 on board 'b8693455a79282da7450ad5a0efd9bce' completed in 1.55 seconds with 12 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1600).
+2026-12-12 22:44:43.908 INFO   [D6ED5E\716C8A] Fanout pass #17 on board '7a29cc9e1bfc65da720423bfe5235d0e' completed in 1.51 seconds with 12 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1700).
+2026-12-12 22:44:43.908 INFO   Fanout stopped after 17 passes: no progress for 3 consecutive passes.
+2026-12-12 22:44:43.941 INFO   [D6ED5E\716C8A] Fanout stage completed: started with 255 total SMD pins, completed in 74.59 seconds, escaped pins: 247/255 (96.9%), using 58.18 total CPU seconds, 7.60 GB total allocated, and 107.1 MB peak heap usage.
+2026-12-12 22:44:44.106 INFO   [D6ED5E\716C8A] Auto-routing stage started on board '7a29cc9e1bfc65da720423bfe5235d0e' with baseline score 619.05 for 56 unrouted items.
+2026-12-12 22:45:23.632 INFO   [D6ED5E\716C8A] Auto-routing pass #1 on board '7a29cc9e1bfc65da720423bfe5235d0e' was completed in 39.40 seconds with score 863.95 (20 unrouted and 0 violations).
+2026-12-12 22:45:54.172 INFO   [D6ED5E\716C8A] Auto-routing pass #2 on board '4d64ce0ec2b72e38baff38fd7e7e5274' was completed in 30.39 seconds with score 904.76 (14 unrouted and 0 violations).
+2026-12-12 22:46:20.775 INFO   [D6ED5E\716C8A] Auto-routing pass #3 on board '10747b4626fc1a1e0da4b844e3f16176' was completed in 26.39 seconds with score 925.17 (11 unrouted and 0 violations).
+2026-12-12 22:46:42.031 INFO   [D6ED5E\716C8A] Auto-routing pass #4 on board 'e5109dccfc5873a2d40239c0ddf4248a' was completed in 21.10 seconds with score 925.17 (11 unrouted and 0 violations).
+2026-12-12 22:47:16.406 INFO   [D6ED5E\716C8A] Auto-routing pass #5 on board 'e10d752df6bb184da1e9d3242e29fe57' was completed in 34.20 seconds with score 911.56 (13 unrouted and 0 violations).
+2026-12-12 22:47:32.805 INFO   [D6ED5E\716C8A] Auto-routing pass #6 on board '1a9e2355200126bfecb22512b290f9e4' was completed in 16.22 seconds with score 938.78 (9 unrouted and 0 violations).
+2026-12-12 22:47:53.530 INFO   [D6ED5E\716C8A] Auto-routing pass #7 on board 'c866277df31478eb28c1159f67410c95' was completed in 20.55 seconds with score 986.39 (2 unrouted and 0 violations).
+2026-12-12 22:48:06.623 INFO   [D6ED5E\716C8A] Auto-routing pass #8 on board 'b20e5426194860a1207a3e43b64a6b6d' was completed in 12.91 seconds with score 986.39 (2 unrouted and 0 violations).
+2026-12-12 22:48:15.718 INFO   [D6ED5E\716C8A] Auto-routing pass #9 on board '7e8ef8582d6024647596833cca577c13' was completed in 8.92 seconds with score 986.39 (2 unrouted and 0 violations).
+2026-12-12 22:48:23.039 INFO   [D6ED5E\716C8A] Auto-routing pass #10 on board '83be766fccb6f6042cffdab2a67dff41' was completed in 7.12 seconds with score 979.59 (3 unrouted and 0 violations).
+2026-12-12 22:48:35.200 INFO   [D6ED5E\716C8A] Auto-routing pass #11 on board '2607798a9be0e405ddf0a3b3a9b9b0a8' was completed in 11.99 seconds with score 993.20 (1 unrouted and 0 violations).
+2026-12-12 22:48:44.654 INFO   [D6ED5E\716C8A] Auto-routing pass #12 on board '6702df71e170121bf52468df9d8f740c' was completed in 9.26 seconds with score 993.20 (1 unrouted and 0 violations).
+2026-12-12 22:48:45.117 INFO   [D6ED5E\716C8A] Routing fallback skipped: the pass loop stopped at its pass limit with 1 unrouted, 0 new violations (0 total), score 993.20.
+2026-12-12 22:48:45.196 INFO   [D6ED5E\716C8A] Auto-routing stage completed: started with 188 unrouted nets, completed in 315.93 seconds, final score: 993.20 (1 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 161.5 MB peak heap usage.
+2026-12-12 22:48:45.383 INFO   [D6ED5E\716C8A] Optimization stage started on board '6702df71e170121bf52468df9d8f740c'. Baseline router score: 993.20, optimizer score: 107.89, incomplete connections: 1, clearance violations: 0.

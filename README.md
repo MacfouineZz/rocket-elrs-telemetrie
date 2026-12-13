@@ -45,7 +45,7 @@ Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prend
 | `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
 | `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `carte-cerveau.md` (fiche de conception de la carte), `journal.md`, `generer_plan.py` (génère le PDF) |
 | `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
-| `kestrel-fc/` | Carte cerveau : schéma et PCB KiCad (`kestrel-fc.kicad_sch`, `.kicad_pcb`), PDF, BOM, Gerbers (`fabrication/`), scripts générateurs ; `kestrel-fc-v1`…`-v3` = sauvegardes figées des états précédents |
+| `kestrel-fc/` | Carte cerveau, **rangée par versions figées** : `kestrel-fc-v1`…`-v4` (la plus haute = version courante). Chaque étape marquante = une nouvelle version (copie du dossier). Contenu : schéma et PCB KiCad, PDF, BOM, Gerbers (`fabrication/`), scripts générateurs |
 | `vol/`, `tests/` | À venir : firmware, tests |
 
 ## Démarrer (phase 1)

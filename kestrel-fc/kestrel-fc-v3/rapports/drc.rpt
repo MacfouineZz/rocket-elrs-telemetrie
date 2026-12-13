@@ -1,0 +1,342 @@
+** Drc report for kestrel-fc.kicad_pcb **
+** Created on 2026-12-13T00:46:32 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 81 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-1.8037 mm, -8.0537 mm): Cercle de TP4 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.9000 mm, -0.7000 mm): Segment de SW1 sur F.Silkscreen
+    @(9.4000 mm, -2.9000 mm): Texte PCB 'BOOT' surF.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(11.1400 mm, -6.4350 mm): Segment de J4 sur F.Silkscreen
+    @(9.9963 mm, -7.0537 mm): Champ valeur de TP18 (NRST)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(9.4000 mm, 3.0000 mm): Texte PCB 'RESET' surF.Silkscreen
+    @(8.9000 mm, 5.2000 mm): Segment de SW2 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(7.4963 mm, -7.0537 mm): Champ valeur de TP16 (SWDIO)
+    @(8.4463 mm, -7.0537 mm): Cercle de TP18 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(4.7463 mm, -8.0537 mm): Champ valeur de TP17 (SWCLK)
+    @(5.9463 mm, -7.0537 mm): Cercle de TP16 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(7.4963 mm, -7.0537 mm): Champ valeur de TP16 (SWDIO)
+    @(7.7700 mm, -5.1000 mm): Segment de SW1 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(8.4463 mm, 9.6963 mm): Cercle de TP14 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(13.0000 mm, 11.7000 mm): Texte PCB 'GPS' surF.Silkscreen
+    @(12.2463 mm, 12.1963 mm): Champ valeur de TP19 (GND)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+    @(8.4463 mm, 9.6963 mm): Cercle de TP14 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.4463 mm, 7.1963 mm): Cercle de TP15 sur F.Silkscreen
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(8.4463 mm, 9.6963 mm): Cercle de TP14 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(9.9963 mm, 9.6963 mm): Champ valeur de TP14 (GND)
+    @(9.9963 mm, 7.1963 mm): Champ valeur de TP15 (+3V3)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(2.1600 mm, -5.1100 mm): Segment de U5 sur F.Silkscreen
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.6963 mm, -8.0537 mm): Cercle de TP3 sur F.Silkscreen
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(3.5000 mm, 10.2000 mm): Texte PCB 'BAT+' surF.Silkscreen
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(3.4463 mm, 7.9463 mm): Cercle de TP2 sur F.Silkscreen
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(5.9463 mm, 9.6963 mm): Cercle de TP13 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(5.9463 mm, 9.6963 mm): Cercle de TP13 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(5.9463 mm, 9.6963 mm): Cercle de TP13 sur F.Silkscreen
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(1.7463 mm, 10.9463 mm): Champ valeur de TP10 (+5V)
+    @(3.5000 mm, 10.2000 mm): Texte PCB 'BAT+' surF.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(1.7463 mm, 10.9463 mm): Champ valeur de TP10 (+5V)
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-10.0537 mm, 8.2463 mm): Champ valeur de TP5 (IO1)
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-7.5537 mm, 9.4963 mm): Champ valeur de TP6 (IO2)
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-7.5537 mm, 7.9463 mm): Cercle de TP6 sur F.Silkscreen
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-3.8037 mm, 9.4963 mm): Champ valeur de TP8 (IO4)
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-3.8037 mm, 7.9463 mm): Cercle de TP8 sur F.Silkscreen
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(-1.8037 mm, -8.0537 mm): Cercle de TP4 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(0.6963 mm, -8.0537 mm): Cercle de TP3 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(3.1963 mm, -8.0537 mm): Cercle de TP17 sur F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(3.1963 mm, -8.0537 mm): Cercle de TP17 sur F.Silkscreen
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-3.2500 mm, -5.6750 mm): Pad 59 [I2C1_SDA] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-2.7500 mm, -5.6750 mm): Pad 58 [I2C1_SCL] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-2.2500 mm, -5.6750 mm): Pad 57 [<no net>] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-1.8037 mm, -8.0537 mm): Pad 1 [UART4_RX] de TP4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(9.9963 mm, -7.0537 mm): Champ valeur de TP18 (NRST)
+    @(11.0500 mm, -5.8750 mm): Pad 1 [+5V] de J4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(7.4963 mm, -7.0537 mm): Champ valeur de TP16 (SWDIO)
+    @(8.4463 mm, -7.0537 mm): Pad 1 [NRST] de TP18 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(9.9963 mm, 7.1963 mm): Champ valeur de TP15 (+3V3)
+    @(11.0500 mm, 5.3750 mm): Pad 2 [GND] de J5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+    @(8.0000 mm, 13.2000 mm): Pad 1 [GND] de J2 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(8.4463 mm, 9.6963 mm): Pad 1 [GND] de TP14 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+    @(8.4463 mm, 9.6963 mm): Pad 1 [GND] de TP14 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(7.4963 mm, 9.6963 mm): Champ valeur de TP13 (EJEC_CONT)
+    @(8.4463 mm, 7.1963 mm): Pad 1 [+3V3] de TP15 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(9.9963 mm, 7.1963 mm): Champ valeur de TP15 (+3V3)
+    @(11.0500 mm, 7.8750 mm): Pad 4 [UART2_RX] de J5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(9.9963 mm, 7.1963 mm): Champ valeur de TP15 (+3V3)
+    @(11.0500 mm, 6.6250 mm): Pad 3 [UART2_TX] de J5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(8.4463 mm, 9.6963 mm): Pad 1 [GND] de TP14 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(7.4963 mm, -7.0537 mm): Champ valeur de TP16 (SWDIO)
+    @(8.2750 mm, -4.9750 mm): Pad 2 [+3V3] de SW1 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+    @(1.7500 mm, -5.6750 mm): Pad 49 [SWCLK] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+    @(0.2500 mm, -5.6750 mm): Pad 52 [UART4_RX] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+    @(-0.2500 mm, -5.6750 mm): Pad 53 [SENS_INT] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+    @(-0.7500 mm, -5.6750 mm): Pad 54 [<no net>] de U5 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(3.4463 mm, 7.9463 mm): Pad 1 [UART3_RX] de TP2 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(8.0000 mm, 10.2000 mm): Texte PCB 'BAT-' surF.Silkscreen
+    @(5.9463 mm, 9.6963 mm): Pad 1 [EJEC_CONT] de TP13 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(3.4463 mm, 9.4963 mm): Champ valeur de TP2 (UART3_RX)
+    @(5.9463 mm, 9.6963 mm): Pad 1 [EJEC_CONT] de TP13 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(5.9463 mm, 8.7463 mm): Champ valeur de TP1 (UART3_TX)
+    @(5.9463 mm, 9.6963 mm): Pad 1 [EJEC_CONT] de TP13 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+    @(-7.5537 mm, 7.9463 mm): Pad 1 [IO2] de TP6 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-6.5000 mm, 9.0000 mm): Champ valeur de J7 (EJECTION)
+    @(-3.8037 mm, 7.9463 mm): Pad 1 [IO4] de TP8 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-2.7537 mm, -8.0537 mm): Champ valeur de TP12 (VBAT_SENSE)
+    @(-3.1250 mm, -11.0500 mm): Pad 4 [GND] de J6 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+    @(1.8750 mm, -11.0500 mm): Pad 8 [SPI1_MISO] de J6 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(4.7463 mm, -8.0537 mm): Champ valeur de TP17 (SWCLK)
+    @(4.3750 mm, -11.0500 mm): Pad 10 [SENS_CS1] de J6 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-0.2537 mm, -8.0537 mm): Champ valeur de TP4 (UART4_RX)
+    @(-0.6250 mm, -11.0500 mm): Pad 6 [I2C1_SDA] de J6 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(-1.8037 mm, -8.0537 mm): Pad 1 [UART4_RX] de TP4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(0.6963 mm, -8.0537 mm): Pad 1 [UART4_TX] de TP3 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(0.0000 mm, -9.0000 mm): Champ valeur de J6 (CAPTEURS)
+    @(3.1963 mm, -8.0537 mm): Pad 1 [SWCLK] de TP17 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(2.2463 mm, -8.0537 mm): Champ valeur de TP3 (UART4_TX)
+    @(3.1963 mm, -8.0537 mm): Pad 1 [SWCLK] de TP17 sur F.Cu
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-4.8025 mm, -8.3377 mm): Segment de R6 sur B.Silkscreen
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(-5.8475 mm, -8.3377 mm): Segment de R6 sur B.Silkscreen
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(3.2950 mm, -9.8050 mm): Pad 2 [V_BUCK] de L1 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(1.1325 mm, -9.3050 mm): Pad 1 [GND] de U1 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(1.1325 mm, -8.3550 mm): Pad 2 [BUCK_SW] de U1 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(-1.1425 mm, -8.3550 mm): Pad 5 [<no net>] de U1 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(-1.1425 mm, -9.3050 mm): Pad 6 [BUCK_BOOT] de U1 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(-3.3250 mm, -9.1000 mm): Pad 2 [BUCK_FB] de C6 sur B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(-1.5000 mm, -9.0000 mm): Texte PCB 'KESTREL-FC V0.1' surB.Silkscreen
+    @(-5.3250 mm, -9.4000 mm): Pad 2 [GND] de R6 sur B.Cu
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
