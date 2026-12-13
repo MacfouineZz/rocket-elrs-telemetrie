@@ -57,6 +57,25 @@ Matériel : Raspberry Pi 2 (+ Ethernet ou clé Wi-Fi USB), BetaFPV Micro TX 2.4 
 3. [`docs/cablage.md`](docs/cablage.md) : relier le Pi au module (3 fils).
 4. Copier `sol/*.py` sur le Pi, lancer `python3 crsf_test.py` puis `python3 crsf_lien.py`.
 
+### Lire la qualité du lien et la distance (`crsf_lien.py`)
+
+Sur le Pi (ou depuis le Mac, sans mot de passe — clé SSH installée) :
+
+```bash
+python3 crsf_lien.py                    # sur le Pi, dans une session SSH
+PI=telemtrie@192.168.1.152 ./sol/lien.sh   # depuis le Mac : copie et lance
+```
+
+Affichage en continu, une ligne rafraîchie en place (Ctrl-C pour arrêter) :
+
+```
+RSSI -33 dBm  LQ montant 100%  SNR 12 dB  LQ descendant 96%  dist≈4.4 m
+```
+
+- **RSSI** en dBm réels (ELRS l'émet en non signé : 234 = −22 dBm), **LQ** = qualité du lien en %, **SNR** en dB.
+- **dist** = estimation de distance par path loss (100 mW, 2,4 GHz, vue directe) : `d = 10^((20 − RSSI − 40)/20)` m. Ordre de grandeur **en extérieur en vue directe seulement** (± un facteur 2) ; en intérieur les réflexions la rendent indicative. La vraie calibration se fera lors des tests de portée (100 m / 500 m / 1 km), et la mesure exacte viendra du GPS en phase 4.
+- Le module TX n'émet que lorsque le script tourne (il lui envoie les trames RC) : sans script, l'écran affiche « No handset ». Un seul script à la fois sur le port série.
+
 ## Limites connues et points à vérifier
 
 - Le débit descendant d'ELRS est faible (quelques centaines d'octets par seconde, estimation non mesurée) : suffisant pour un suivi à 5-10 Hz, pas pour des données brutes à haute fréquence.
