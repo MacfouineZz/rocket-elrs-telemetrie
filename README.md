@@ -42,7 +42,7 @@ Le plan détaillé (phases, budget ≈ 300-450 €, risques, décisions à prend
 
 | Dossier | Contenu |
 |---|---|
-| `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `lien.sh` (lance le précédent sur le Pi depuis un autre PC) |
+| `sol/` | Scripts Python du Pi : `crsf_test.py` (trames brutes), `crsf_lien.py` (qualité du lien), `site_telemetrie.py` (page web auto-rafraîchie, port 8080), `lien.sh` (lance crsf_lien.py sur le Pi depuis un autre PC) |
 | `docs/` | `cablage.md`, `installation-pi.md`, `flash-modules.md`, `carte-cerveau.md` (fiche de conception de la carte), `journal.md`, `generer_plan.py` (génère le PDF) |
 | `modeles-3d/` | Modèles à imprimer : `sol.stl` (socle de la station sol) |
 | `kestrel-fc/` | Carte cerveau, **rangée par versions figées** : `kestrel-fc-v1`…`-v4` (la plus haute = version courante). Chaque étape marquante = une nouvelle version (copie du dossier). Contenu : schéma et PCB KiCad, PDF, BOM, Gerbers (`fabrication/`), scripts générateurs |
@@ -56,6 +56,16 @@ Matériel : Raspberry Pi 2 (+ Ethernet ou clé Wi-Fi USB), BetaFPV Micro TX 2.4 
 2. [`docs/flash-modules.md`](docs/flash-modules.md) : flasher le RP1 et le TX avec la même version et la même phrase d'association.
 3. [`docs/cablage.md`](docs/cablage.md) : relier le Pi au module (3 fils).
 4. Copier `sol/*.py` sur le Pi, lancer `python3 crsf_test.py` puis `python3 crsf_lien.py`.
+
+### Voir la télémétrie sur un écran (téléphone, PC — aucun matériel en plus)
+
+```bash
+scp sol/site_telemetrie.py telemtrie@192.168.1.152:~/
+ssh telemtrie@192.168.1.152 "pkill -f 'crsf_[l]ien'"      # libère le port série si crsf_lien.py tourne
+ssh telemtrie@192.168.1.152 "nohup python3 site_telemetrie.py > /tmp/site.log 2>&1 &"
+```
+
+Puis ouvrir **`http://192.168.1.152:8080`** depuis n'importe quel appareil sur le même réseau (téléphone, PC, tablette). La page affiche RSSI/LQ/SNR/distance et se rafraîchit toute seule 2×/seconde ; elle passe en rouge si le lien est perdu depuis plus de 3 secondes. Un seul script à la fois sur le port série (`crsf_lien.py` ou `site_telemetrie.py`, jamais les deux).
 
 ### Lire la qualité du lien et la distance (`crsf_lien.py`)
 
