@@ -15,12 +15,30 @@ Fichiers prêts :
 3. **Ajouter le pochoir (stencil)** dans la commande (~5-9 €) : quasi indispensable pour étaler la pâte à souder sur les 0603/LQFP à l'air chaud
 4. Prix estimé : **~8-15 € + port** (avec pochoir)
 
-## Étape 2 — LCSC (composants)
+## Étape 2 — LCSC (composants) — IMPORT EN UN CLIC
 
-1. Compte sur lcsc.com → outil BOM ou recherche avec `lcsc-3-cartes.csv`
-2. Pour les lignes « à chercher » : suivre les critères de la colonne Remarque (CL=12pF du quartz, ±1 % pour la 49,9 Ω, fiche ST pour l'USBLC6, Isat ≥ 1,5 A pour L1)
-3. Prix estimé : **~55-70 €** de composants pour 3 cartes avec réserves
-4. Astuce : commander les JST-GH et l'USB-C au même endroit ; vérifier chaque MOQ
+1. Va sur **lcsc.com/bom** (outil « BOM Tool » / « Copy & Paste » en haut du site)
+2. Clique **Upload BOM File**, choisis **`lcsc-import.csv`** (ce dossier) — 23 lignes, les MPN déjà vérifiés via la correspondance JLC du 13.12, quantités pour 3 cartes (MOQ inclus)
+3. LCSC affiche la correspondance (normalement directe, ce sont de vrais numéros fabricant) → **Add all to cart**
+4. Ajoute ensuite les **12 lignes manuelles** (pas de MPN confirmé) une par une, avec les critères de `lcsc-3-cartes.csv` :
+
+| Pièce | Chercher | Critère |
+|---|---|---|
+| LED1 verte | `XL-2012UGC` | même série que la bleue (XL-2012UBC), juste verte |
+| U3 USBLC6-2SC6 | `USBLC6-2SC6` | prends la fiche **STMicroelectronics**, pas un clone |
+| U1 TPS54202 | `TPS54202DDCR` | fiche Texas Instruments |
+| SW1/SW2 | `PTS810` | bouton SMD 4 pastilles (pas de traversant !) |
+| F1 | `PTC 1206 1A` | fusible réarmable |
+| L1 | `NR4018T100M` | Taiyo-Yuden, Isat ≥ 1,5 A |
+| J3 | `USB4105-GF-A` | GCT, vérifier le stock |
+| J4, J5 | `BM04B-GHS-TBT` | JST GH 4 broches |
+| J6 | `BM12B-GHS-TBT` | JST GH 12 broches |
+| J7 | `BM05B-GHS-TBT` | JST GH 5 broches |
+| R4 | `49.9 0603 1%` | ±1 % obligatoire |
+| Y1 | `8MHz 3225 12pF` | CL = 12 pF impératif |
+
+5. Prix estimé total : **~55-70 €** pour 3 cartes avec réserves
+6. Vérifie chaque MOQ (déjà respecté dans le fichier d'import) avant de valider
 
 ## Soudure (rappel)
 
